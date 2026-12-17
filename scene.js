@@ -1,10 +1,13 @@
 // Workcell 3D stage: a 4-axis industrial arm with analytic inverse kinematics.
 // If anything here fails, the page keeps working as a plain text site (no .gl class).
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { band, reduceMotion, section, emit } from './wc.js';
 
 const root = document.documentElement;
+// three.js is loaded only where the page decided on the 3D layout (the .gl class, set in index.html).
+let THREE, RoomEnvironment;
+// Hands the main thread back between setup steps, so scrolling and input stay responsive while the cell is built.
+const breathe = () => globalThis.scheduler?.yield ? scheduler.yield() : new Promise(r => setTimeout(r, 0));
+const IDLE_MS = 8000; // the render loop stops this long after the last input and restarts on the next one
 const canvas = document.getElementById('stage');
 const tagLayer = document.getElementById('tags');
 const lowPower = matchMedia('(max-width: 899px)').matches || matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
@@ -129,10 +132,10 @@ const EXHIBITS = [
   } },
 ];
 
-function init() {
+async function init(context) {
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true, powerPreference: 'high-performance' });
   } catch (err) {
     console.warn('Workcell: WebGL unavailable, showing the text-only layout.', err);
     root.classList.remove('gl');
@@ -141,9 +144,10 @@ function init() {
   root.classList.add('gl');
   let fogBase = [11, 26], camDist = 7.2;
   const fitFog = () => { const s = camDist / 7.2; scene.fog.near = fogBase[0] * s; scene.fog.far = fogBase[1] * s; };
-  let running = true, dirty = 2, raf = 0;
-  function invalidate() { dirty = Math.max(dirty, 3); if (running && !raf) raf = requestAnimationFrame(frame); }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // Nothing renders until setup has finished (running turns true at the end of init).
+  let running = false, dirty = 2, raf = 0, lastInput = 0;
+  function invalidate() { lastInput = performance.now(); dirty = Math.max(dirty, 3); if (running && !raf) raf = requestAnimationFrame(frame); }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); // 2x costs nearly twice the fill rate for little visible gain here
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -151,9 +155,11 @@ function init() {
   const SEG = lowPower ? 28 : 56;
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0, 11, 26);
+  await breathe();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
   pmrem.dispose();
+  await breathe();
   const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
 
   const hemi = new THREE.HemisphereLight(0xffffff, 0xbdb8ad, .6);
@@ -331,6 +337,8 @@ function init() {
     exhibits.push({ g, ped, item, halo, tag, phi, id, h, rise: 1, box: {} });
   });
 
+  await breathe();
+
   /* ---------- theme ---------- */
   let active = -1;
   function applyTheme(dark) {
@@ -393,6 +401,8 @@ function init() {
     const i = pick(e.clientX, e.clientY);
     if (i >= 0) emit('goto', { id: exhibits[i].id });
   });
+
+  await breathe();
 
   /* ---------- layout ---------- */
   // cx/cy: the canvas's offset in the viewport (it sits at the bottom in the band layout).
@@ -459,6 +469,7 @@ function init() {
 
   /* ---------- render loop with pausing ---------- */
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { clock.getDelta(); invalidate(); } });
+  document.addEventListener('close', () => invalidate(), true); // a dialog closed: the stage is visible again (dialog 'close' does not bubble)
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); running = false; root.classList.remove('gl'); });
   addEventListener('scroll', () => invalidate(), { passive: true });
   reduceMotion.addEventListener('change', invalidate);
@@ -577,7 +588,7 @@ function init() {
 
   function frame() {
     raf = 0;
-    if (!running) return;
+    if (!running || document.body.classList.contains('lock')) return; // hidden tab, or a deep-dive dialog covers the stage
     const still = reduceMotion.matches;
     const dt = Math.min(clock.getDelta(), .1), t = clock.elapsedTime;
 
@@ -587,14 +598,36 @@ function init() {
     updateExhibits(t, dt, still);
 
     renderer.render(scene, camera);
-    window.__wcReady = true;
+    if (!window.__wcReady) { window.__wcReady = true; root.classList.add('gl-ready'); } // fades the stage in (styles.css)
 
-    // Keep animating unless reduced motion is on and the scene has settled.
+    // Keep animating unless reduced motion is on and the scene has settled, or nobody has scrolled or
+    // pointed for a while: the idle sway is not worth keeping the GPU busy for.
     if (still) { if (--dirty > 0) raf = requestAnimationFrame(frame); }
-    else raf = requestAnimationFrame(frame);
+    else if (performance.now() - lastInput < IDLE_MS) raf = requestAnimationFrame(frame);
   }
 
+  // Compile the shaders in parallel where the browser can (KHR_parallel_shader_compile), instead of
+  // stalling the first frame; then start rendering.
+  await breathe();
+  if (renderer.extensions.has('KHR_parallel_shader_compile')) { try { await renderer.compileAsync(scene, camera); } catch {} }
+  running = !document.hidden;
   invalidate();
 }
 
-try { init(); } catch (err) { console.warn('Workcell: 3D stage failed, text-only layout in use.', err); root.classList.remove('gl'); }
+// Wait for the first paint, so the text never waits for the 3D cell.
+async function start() {
+  try {
+    await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+    // Create the context here (with three.js's own attributes), so a machine without WebGL neither
+    // downloads three.js nor gets its console errors.
+    const context = canvas.getContext('webgl2', { alpha: true, antialias: true, depth: true, stencil: false, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance' });
+    if (!context) { console.warn('Workcell: WebGL2 unavailable, text-only layout in use.'); root.classList.remove('gl'); return; }
+    const mod = await import('three');
+    THREE = mod; RoomEnvironment = mod.RoomEnvironment;
+    await init(context);
+  } catch (err) {
+    console.warn('Workcell: 3D stage failed, text-only layout in use.', err);
+    root.classList.remove('gl');
+  }
+}
+if (root.classList.contains('gl')) start();

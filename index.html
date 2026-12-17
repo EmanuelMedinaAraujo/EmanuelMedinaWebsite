@@ -28,15 +28,27 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
 <link rel="preload" href="assets/fonts/Barlow-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/BarlowCondensed-normal-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/vendor/three.module.min.js">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
+<!-- Self-hosted fonts (OFL), inlined to save a render-blocking request; same rules as assets/fonts/fonts.css, which cv/ uses -->
+<style>
+@font-face {font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/IBMPlexMono-normal-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/IBMPlexMono-normal-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 300 700; font-stretch: 100%; font-display: swap; src: url(assets/fonts/IBMPlexSans-normal-300-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/Barlow-normal-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Barlow'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/Barlow-normal-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/Barlow-normal-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Barlow Condensed'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/BarlowCondensed-normal-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/BarlowCondensed-normal-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+</style>
 <link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.min.js"}}</script>
 <script>
   (function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('theme')}catch(e){}
   d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.classList.add('js');
-  if('WebGLRenderingContext' in window)d.classList.add('gl')})();
+  // three.js needs WebGL2. Creating a test context here would be exact but costs 250+ ms before first paint,
+  // so this only checks for support; scene.js drops the .gl class if the context then fails.
+  if('WebGL2RenderingContext' in window){d.classList.add('gl');
+  var l=document.createElement('link');l.rel='modulepreload';l.href='assets/vendor/three.min.js';document.head.appendChild(l)}})();
 </script>
-<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js","three/addons/environments/RoomEnvironment.js":"./assets/vendor/RoomEnvironment.js"}}</script>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -174,7 +186,7 @@
         </div>
         <div class="cell-slot" aria-hidden="true"></div>
         <figure class="fig">
-          <a class="zoom" href="assets/dyna4-simulation.webp" aria-label="Enlarge the DYNA4 screenshot"><img class="lightshot" src="assets/dyna4-simulation.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The DYNA4 window with a vehicle model open: simulation controls and the project tree on the left, the model tree in the middle, and on the right a table of front-axle suspension hard points above a 3D plot of the McPherson axle."><svg aria-hidden="true"><use href="#i-zoom"/></svg></a>
+          <a class="zoom" href="assets/dyna4-simulation.webp" aria-label="Enlarge the DYNA4 screenshot"><img class="lightshot" src="assets/dyna4-simulation.webp" srcset="assets/dyna4-simulation-800.webp 800w, assets/dyna4-simulation-1200.webp 1200w, assets/dyna4-simulation.webp 1600w" sizes="(min-width: 1181px) 89vw, (min-width: 900px) 46vw, calc(100vw - 52px)" width="1600" height="900" loading="lazy" decoding="async" alt="The DYNA4 window with a vehicle model open: simulation controls and the project tree on the left, the model tree in the middle, and on the right a table of front-axle suspension hard points above a 3D plot of the McPherson axle."><svg aria-hidden="true"><use href="#i-zoom"/></svg></a>
           <figcaption>DYNA4 with a vehicle model open. Select the picture to enlarge it. Screenshot: Vector Informatik.</figcaption>
         </figure>
       </div>
@@ -196,10 +208,10 @@
         </div>
         <div class="cell-slot" aria-hidden="true"></div>
         <figure class="fig screens">
-          <span><img class="lightshot" src="assets/loveneverdies-tasks.webp" width="540" height="919" loading="lazy" decoding="async" alt="LoveNeverDies: the list of all tasks after a death, each with its progress and who it is assigned to."></span>
-          <span><img class="lightshot" src="assets/loveneverdies-pairing.webp" width="540" height="919" loading="lazy" decoding="async" alt="LoveNeverDies: the pairing code and spoken check code for adding a relative’s device."></span>
-          <span><img class="lightshot" src="assets/loveneverdies-task.webp" width="540" height="919" loading="lazy" decoding="async" alt="LoveNeverDies: one task, refusing the inheritance, with its deadline and a search for the court responsible."></span>
-          <span><img class="lightshot" src="assets/loveneverdies-result.webp" width="540" height="919" loading="lazy" decoding="async" alt="LoveNeverDies: the result of the question tree for someone who does not want the inheritance, with the deadline and the next steps."></span>
+          <span><img class="lightshot" src="assets/loveneverdies-tasks.webp" srcset="assets/loveneverdies-tasks-360.webp 360w, assets/loveneverdies-tasks.webp 540w" sizes="(min-width: 1181px) 22vw, (min-width: 900px) 23vw, calc(50vw - 31px)" width="540" height="919" loading="lazy" decoding="async" alt="LoveNeverDies: the list of all tasks after a death, each with its progress and who it is assigned to."></span>
+          <span><img class="lightshot" src="assets/loveneverdies-pairing.webp" srcset="assets/loveneverdies-pairing-360.webp 360w, assets/loveneverdies-pairing.webp 540w" sizes="(min-width: 1181px) 22vw, (min-width: 900px) 23vw, calc(50vw - 31px)" width="540" height="919" loading="lazy" decoding="async" alt="LoveNeverDies: the pairing code and spoken check code for adding a relative’s device."></span>
+          <span><img class="lightshot" src="assets/loveneverdies-task.webp" srcset="assets/loveneverdies-task-360.webp 360w, assets/loveneverdies-task.webp 540w" sizes="(min-width: 1181px) 22vw, (min-width: 900px) 23vw, calc(50vw - 31px)" width="540" height="919" loading="lazy" decoding="async" alt="LoveNeverDies: one task, refusing the inheritance, with its deadline and a search for the court responsible."></span>
+          <span><img class="lightshot" src="assets/loveneverdies-result.webp" srcset="assets/loveneverdies-result-360.webp 360w, assets/loveneverdies-result.webp 540w" sizes="(min-width: 1181px) 22vw, (min-width: 900px) 23vw, calc(50vw - 31px)" width="540" height="919" loading="lazy" decoding="async" alt="LoveNeverDies: the result of the question tree for someone who does not want the inheritance, with the deadline and the next steps."></span>
           <figcaption><span class="cap-4">The app is in German: the task list, pairing a relative’s device, one task with the court responsible for it, and a result of the legal question tree.</span><span class="cap-2">The app is in German: the task list and pairing a relative’s device.</span></figcaption>
         </figure>
       </div>
@@ -221,7 +233,7 @@
         </div>
         <div class="cell-slot" aria-hidden="true"></div>
         <figure class="fig">
-          <img src="assets/schafplay-table.webp" width="1266" height="585" loading="lazy" decoding="async" alt="A SchafPlay round in progress: three computer players around a wooden table in an Alpine meadow have played their cards, and the player's hand of eight cards is fanned out at the bottom.">
+          <img src="assets/schafplay-table.webp" srcset="assets/schafplay-table-640.webp 640w, assets/schafplay-table-960.webp 960w, assets/schafplay-table.webp 1266w" sizes="(min-width: 1181px) 89vw, (min-width: 900px) 46vw, calc(100vw - 52px)" width="1266" height="585" loading="lazy" decoding="async" alt="A SchafPlay round in progress: three computer players around a wooden table in an Alpine meadow have played their cards, and the player's hand of eight cards is fanned out at the bottom.">
           <figcaption>A round in progress against three computer players.</figcaption>
         </figure>
       </div>
@@ -233,16 +245,18 @@
         <h2 id="ik-title">How robot arms learn to reach</h2>
         <p>To grab something, a robot arm has to work out how to bend each joint. I compared neural networks that learn this. The simplest one won: it solved <b>all 10,000</b> test cases, in about 0.16 milliseconds each.</p>
         <p>A year earlier, with the same advisor and supervisor, I wrote a seminar paper on the classic step-by-step methods that let an arm reach a target without hitting obstacles around it (<a class="inl" href="papers/numerical-inverse-kinematics.pdf">PDF</a>).</p>
-        <figure class="chart">
-          <figcaption>Share of 10,000 test reaches solved (3-joint arm)</figcaption>
-          <ul class="bars">
-            <li class="best"><span>Direct MLP</span><span class="track"><span class="fill" style="--v:100%"></span></span><span class="v">100.00%</span></li>
-            <li><span>Two-peak Normal</span><span class="track"><span class="fill" style="--v:99.72%"></span></span><span class="v">99.72%</span></li>
-            <li><span>Normal + LSTM</span><span class="track"><span class="fill" style="--v:93.25%"></span></span><span class="v">93.25%</span></li>
-            <li><span>Two-peak LSTM</span><span class="track"><span class="fill" style="--v:92.99%"></span></span><span class="v">92.99%</span></li>
-            <li><span>Normal (reparam.)</span><span class="track"><span class="fill" style="--v:75.59%"></span></span><span class="v">75.59%</span></li>
-            <li><span>Beta</span><span class="track"><span class="fill" style="--v:8.48%"></span></span><span class="v">8.48%</span></li>
+        <figure class="chart dumb">
+          <figcaption><span>Share of 10,000 test reaches solved, with two and with three joints</span><span class="key" aria-hidden="true"><span><i class="d2"></i>2 joints</span><span><i class="d3"></i>3 joints</span></span></figcaption>
+          <ul>
+            <li class="best" style="--a:100.0;--b:100.0"><span class="m">Direct MLP</span><span class="track" aria-hidden="true"><span class="seg"></span><i class="d3"></i><i class="d2"></i></span><span class="v"><span class="two"><span class="sr-only">2 joints </span>100</span><span class="arr" aria-hidden="true">→</span><span class="sr-only">%, 3 joints </span><b>100</b>%</span><span class="tip" aria-hidden="true">2 joints: 100%, 154&nbsp;µs · 3 joints: 100%, 157&nbsp;µs per solve</span></li>
+            <li style="--a:99.94;--b:99.72"><span class="m">Two-peak Normal</span><span class="track" aria-hidden="true"><span class="seg"></span><i class="d3"></i><i class="d2"></i></span><span class="v"><span class="two"><span class="sr-only">2 joints </span>99.94</span><span class="arr" aria-hidden="true">→</span><span class="sr-only">%, 3 joints </span><b>99.72</b>%</span><span class="tip" aria-hidden="true">2 joints: 99.94%, 269&nbsp;µs · 3 joints: 99.72%, 337&nbsp;µs per solve</span></li>
+            <li style="--a:99.96;--b:93.25"><span class="m">Normal + LSTM</span><span class="track" aria-hidden="true"><span class="seg"></span><i class="d3"></i><i class="d2"></i></span><span class="v"><span class="two"><span class="sr-only">2 joints </span>99.96</span><span class="arr" aria-hidden="true">→</span><span class="sr-only">%, 3 joints </span><b>93.25</b>%</span><span class="tip" aria-hidden="true">2 joints: 99.96%, 474&nbsp;µs · 3 joints: 93.25%, 526&nbsp;µs per solve</span></li>
+            <li style="--a:67.71;--b:92.99"><span class="m">Two-peak LSTM</span><span class="track" aria-hidden="true"><span class="seg"></span><i class="d3"></i><i class="d2"></i></span><span class="v"><span class="two"><span class="sr-only">2 joints </span>67.71</span><span class="arr" aria-hidden="true">→</span><span class="sr-only">%, 3 joints </span><b>92.99</b>%</span><span class="tip" aria-hidden="true">2 joints: 67.71%, 366&nbsp;µs · 3 joints: 92.99%, 514&nbsp;µs per solve</span></li>
+            <li style="--a:97.5;--b:75.59"><span class="m">Normal (reparam.)</span><span class="track" aria-hidden="true"><span class="seg"></span><i class="d3"></i><i class="d2"></i></span><span class="v"><span class="two"><span class="sr-only">2 joints </span>97.5</span><span class="arr" aria-hidden="true">→</span><span class="sr-only">%, 3 joints </span><b>75.59</b>%</span><span class="tip" aria-hidden="true">2 joints: 97.5%, 321&nbsp;µs · 3 joints: 75.59%, 372&nbsp;µs per solve</span></li>
+            <li style="--a:69.98;--b:56.45"><span class="m">PPO (RL)</span><span class="track" aria-hidden="true"><span class="seg"></span><i class="d3"></i><i class="d2"></i></span><span class="v"><span class="two"><span class="sr-only">2 joints </span>69.98</span><span class="arr" aria-hidden="true">→</span><span class="sr-only">%, 3 joints </span><b>56.45</b>%</span><span class="tip" aria-hidden="true">2 joints: 69.98%, 444&nbsp;µs · 3 joints: 56.45%, 465&nbsp;µs per solve</span></li>
+            <li style="--a:5.19;--b:8.48"><span class="m">Beta</span><span class="track" aria-hidden="true"><span class="seg"></span><i class="d3"></i><i class="d2"></i></span><span class="v"><span class="two"><span class="sr-only">2 joints </span>5.19</span><span class="arr" aria-hidden="true">→</span><span class="sr-only">%, 3 joints </span><b>8.48</b>%</span><span class="tip" aria-hidden="true">2 joints: 5.19%, 207&nbsp;µs · 3 joints: 8.48%, 257&nbsp;µs per solve</span></li>
           </ul>
+          <div class="axis" aria-hidden="true"><span></span><span class="ticks"><i style="--t:0">0</i><i style="--t:50">50</i><i style="--t:100">100%</i></span><span></span></div>
         </figure>
         <div class="links">
           <a class="lnk" href="#deep-thesis" data-deep="deep-thesis">Method and results<svg aria-hidden="true"><use href="#i-plus"/></svg></a>
@@ -263,10 +277,10 @@
         </div>
         <div class="cell-slot" aria-hidden="true"></div>
         <figure class="fig screens">
-          <span><img class="img-light" src="assets/fitfinder-today-light.webp" width="540" height="1169" loading="lazy" decoding="async" alt="FitFinder’s Today screen: a greeting, today’s weather in Lisbon and the saved outfits you can wear."><img class="img-dark" src="assets/fitfinder-today-dark.webp" width="540" height="1169" loading="lazy" decoding="async" alt=""></span>
-          <span><img class="img-light" src="assets/fitfinder-journal-light.webp" width="540" height="1169" loading="lazy" decoding="async" alt="FitFinder journal: what you wore each day of the month on a calendar."><img class="img-dark" src="assets/fitfinder-journal-dark.webp" width="540" height="1169" loading="lazy" decoding="async" alt=""></span>
-          <span><img class="img-light" src="assets/fitfinder-closet-light.webp" width="540" height="1169" loading="lazy" decoding="async" alt="FitFinder closet: every piece of clothing as a tile in a grid."><img class="img-dark" src="assets/fitfinder-closet-dark.webp" width="540" height="1169" loading="lazy" decoding="async" alt=""></span>
-          <span><img class="img-light" src="assets/fitfinder-stats-light.webp" width="540" height="1169" loading="lazy" decoding="async" alt="FitFinder statistics: days logged, the current streak, how much of the closet was worn and the most worn outfits."><img class="img-dark" src="assets/fitfinder-stats-dark.webp" width="540" height="1169" loading="lazy" decoding="async" alt=""></span>
+          <span><img class="img-light" src="assets/fitfinder-today-light.webp" srcset="assets/fitfinder-today-light-360.webp 360w, assets/fitfinder-today-light.webp 540w" sizes="(min-width: 1181px) 22vw, (min-width: 900px) 23vw, calc(50vw - 31px)" width="540" height="1169" loading="lazy" decoding="async" alt="FitFinder’s Today screen: a greeting, today’s weather in Lisbon and the saved outfits you can wear."><img class="img-dark" src="assets/fitfinder-today-dark.webp" srcset="assets/fitfinder-today-dark-360.webp 360w, assets/fitfinder-today-dark.webp 540w" sizes="(min-width: 1181px) 22vw, (min-width: 900px) 23vw, calc(50vw - 31px)" width="540" height="1169" loading="lazy" decoding="async" alt=""></span>
+          <span><img class="img-light" src="assets/fitfinder-journal-light.webp" srcset="assets/fitfinder-journal-light-360.webp 360w, assets/fitfinder-journal-light.webp 540w" sizes="(min-width: 1181px) 22vw, (min-width: 900px) 23vw, calc(50vw - 31px)" width="540" height="1169" loading="lazy" decoding="async" alt="FitFinder journal: what you wore each day of the month on a calendar."><img class="img-dark" src="assets/fitfinder-journal-dark.webp" srcset="assets/fitfinder-journal-dark-360.webp 360w, assets/fitfinder-journal-dark.webp 540w" sizes="(min-width: 1181px) 22vw, (min-width: 900px) 23vw, calc(50vw - 31px)" width="540" height="1169" loading="lazy" decoding="async" alt=""></span>
+          <span><img class="img-light" src="assets/fitfinder-closet-light.webp" srcset="assets/fitfinder-closet-light-360.webp 360w, assets/fitfinder-closet-light.webp 540w" sizes="(min-width: 1181px) 22vw, (min-width: 900px) 23vw, calc(50vw - 31px)" width="540" height="1169" loading="lazy" decoding="async" alt="FitFinder closet: every piece of clothing as a tile in a grid."><img class="img-dark" src="assets/fitfinder-closet-dark.webp" srcset="assets/fitfinder-closet-dark-360.webp 360w, assets/fitfinder-closet-dark.webp 540w" sizes="(min-width: 1181px) 22vw, (min-width: 900px) 23vw, calc(50vw - 31px)" width="540" height="1169" loading="lazy" decoding="async" alt=""></span>
+          <span><img class="img-light" src="assets/fitfinder-stats-light.webp" srcset="assets/fitfinder-stats-light-360.webp 360w, assets/fitfinder-stats-light.webp 540w" sizes="(min-width: 1181px) 22vw, (min-width: 900px) 23vw, calc(50vw - 31px)" width="540" height="1169" loading="lazy" decoding="async" alt="FitFinder statistics: days logged, the current streak, how much of the closet was worn and the most worn outfits."><img class="img-dark" src="assets/fitfinder-stats-dark.webp" srcset="assets/fitfinder-stats-dark-360.webp 360w, assets/fitfinder-stats-dark.webp 540w" sizes="(min-width: 1181px) 22vw, (min-width: 900px) 23vw, calc(50vw - 31px)" width="540" height="1169" loading="lazy" decoding="async" alt=""></span>
           <figcaption><span class="cap-4">Today with the weather, the journal of what was worn, the closet, and wear statistics.</span><span class="cap-2">Today with the weather, and the journal of what was worn.</span></figcaption>
         </figure>
       </div>
@@ -484,8 +498,21 @@
     <h3>What I learned</h3>
     <ul>
       <li>IK is multimodal (several joint configurations reach the same goal), which motivated the two-peak distribution heads. In practice the direct model handled it best.</li>
+    </ul>
+    <figure class="fig pair">
+      <img class="lightshot" src="assets/thesis-lstm-arms.webp" width="484" height="456" loading="lazy" decoding="async" alt="Plot from the thesis: several 3-joint arm poses sampled from the LSTM’s predicted distribution, fanning out from the origin; some end on the goal at (−0.8, 1.0), others elsewhere.">
+      <img class="lightshot" src="assets/thesis-lstm-heatmap.webp" width="565" height="456" loading="lazy" decoding="async" alt="Heatmap from the thesis: density of the end-effector positions those poses reach, with the strongest peak on the goal and two weaker peaks away from it.">
+      <figcaption>A 3-joint arm reaching for (−0.8, 1.0): poses sampled from an LSTM’s two-peak prediction, and where they put the hand. Average miss: 11.9&nbsp;mm.</figcaption>
+    </figure>
+    <ul>
       <li>Some probabilistic variants collapsed entirely (Beta: 5–8%), a useful negative result for choosing practical IK models.</li>
       <li>PPO needed 45–50 million training steps and still solved only 56–70%: reinforcement learning is built for multi-step tasks, while IK is a single prediction.</li>
+    </ul>
+    <figure class="fig solo">
+      <img class="lightshot" src="assets/thesis-ppo-value.webp" width="533" height="406" loading="lazy" decoding="async" alt="Heatmap from the thesis: the trained PPO network’s value at every goal position from −1 to 1 metre; high (red) inside a green circle marking the arm’s maximum reach, falling to blue in the corners outside it.">
+      <figcaption>PPO’s value estimate for every goal position. The green circle is the arm’s maximum reach: the critic learned where goals are reachable, even though the policy often still missed them.</figcaption>
+    </figure>
+    <ul>
       <li>Solo project: about 4.7k lines of Python, 217 commits.</li>
     </ul>
     <p class="stack">Built with Python, PyTorch, Stable-Baselines3, Gymnasium, Hydra, Optuna and Weights &amp; Biases.</p>
