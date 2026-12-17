@@ -376,7 +376,7 @@ html:not(.js) .deep-head .close{display:none}
   .dumb .v .two,.dumb .arr{display:none} /* the ring still shows the 2-joint value */
 }
 @media (max-width:379px){.brand .full{display:none}}
-@media (max-width:340px){.brand>span{display:none}}
+@media (max-width:340px){.brand>span{display:none}.dumb .ticks i:nth-child(2){display:none}.deep-body .tbl{font-size:13px}.deep-body .tbl :is(th,td){padding-left:4px;padding-right:4px}}
 @media (max-width:420px){
   .site-header{gap:8px}
   .header-actions{gap:6px}
