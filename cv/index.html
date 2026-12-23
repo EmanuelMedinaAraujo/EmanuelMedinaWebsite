@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV — Emanuel Medina</title>
-<meta name="description" content="CV of Emanuel Medina Araujo: working student software engineer at Vector Informatik since 2021, M.Sc. Informatics at TUM.">
+<meta name="description" content="CV of Emanuel Medina Araujo: working student software engineer at Vector Informatik since 2021, M.Sc. Computer Science at TUM.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/IBMPlexSans-normal-300-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
@@ -46,7 +46,7 @@
     <div>
       <h1>Emanuel Medina Araujo</h1>
       <div class="role">Software Engineer · Working Student at Vector</div>
-      <div class="avail">M.Sc. Informatics at TUM, graduating 2028 · Available up to 18 h/week</div>
+      <div class="avail">M.Sc. Computer Science at TUM, graduating 2028</div>
     </div>
     <div class="contact">
       Munich, Germany<br>
@@ -59,9 +59,9 @@
   <h2>Experience</h2>
   <div class="item">
     <div class="row"><b>Working Student Software Engineer — Vector Informatik GmbH</b><span>Nov 2024 – present</span></div>
-    <div class="sub">VSceneCreator, a 3D OpenDRIVE editor · Unity / C# · Munich</div>
+    <div class="sub">vSceneCreator, a 3D OpenDRIVE editor · Unity / C# · Munich</div>
     <ul>
-      <li>Shipped alpha versions <b>0.1 → 0.4</b> with Product Management: designing and implementing features, fixing bugs and writing tests.</li>
+      <li>Helped take it from its first alpha (0.1) to the stable <b>1.0 release</b> (Dec 2026) with Product Management.</li>
       <li>Architected a read-only <b>Explore Mode</b> with a hierarchical overview tree and dynamic tooltips, segregating editing features: a preview tool for licensed users and a better UX for free users.</li>
       <li>Restructured the scene model to load only visible and needed objects: <b>up to 70% faster</b> switching into edit mode.</li>
       <li>Optimized file loading through batched object creation and a progress bar replacing freezes: <b>10% faster</b> loading and lower memory use.</li>
@@ -72,7 +72,7 @@
     <div class="row"><b>Working Student Software Engineer — Vector Informatik GmbH</b><span>Mar 2021 – Oct 2024</span></div>
     <div class="sub">DYNA4, simulation environment for virtual driving tests · Java / Eclipse RCP · Munich</div>
     <ul>
-      <li>Developed features, fixed critical bugs and enhanced the UI across <b>5 major releases</b> (5.0 → 9.0) with Product Management.</li>
+      <li>Developed features, fixed critical bugs and enhanced the UI across <b>nine releases</b> (6.0 to 9.1) with Product Management.</li>
       <li>Engineered a trace-signal alias view with a new file format, a custom persistence layer, and built-in validation with quickfixes.</li>
       <li class="np">Reworked the trace signal view, and built tools to find unreferenced files and show all unsaved artifacts.</li>
       <li>Expanded SWTBot/JUnit test suites and linked Jenkins CI results to JIRA tickets, reducing manual QA effort.</li>
@@ -80,7 +80,7 @@
   </div>
 
   <h2>Education</h2>
-  <div class="item"><div class="row"><b>M.Sc. Informatics — Technical University of Munich</b><span>Oct 2026 – 2028 (expected)</span></div></div>
+  <div class="item"><div class="row"><b>M.Sc. Computer Science — Technical University of Munich</b><span>Oct 2026 – 2028 (expected)</span></div></div>
   <div class="item"><div class="row"><b>B.Sc. Computer Science, application area Physics — Technical University of Munich</b><span>Oct 2020 – Aug 2026</span></div>
     <div class="sub">Thesis: Learning-Based Inverse Kinematics. Completed alongside part-time engineering work at Vector.</div></div>
   <div class="item"><div class="row"><b>Abitur — Herzog-Christoph-Gymnasium Beilstein</b><span>2012 – 2020</span></div>
@@ -88,11 +88,17 @@
 
   <h2>Selected Projects</h2>
   <div class="item">
+    <div class="row"><b><a href="https://devpost.com/software/learassist">LearnAssist</a> — HackaTUM 2026, winner of Reply’s “AI on Campus” track</b><span>2026</span></div>
+    <ul>
+      <li>Always-on AI tutor, built with a team, that answers by voice with Socratic questions. My part: the voice pipeline (voice-activity detection, streaming speech recognition, sentence-by-sentence speech synthesis), interruption handling, benchmarks and Docker deployment on AWS.</li>
+    </ul>
+  </div>
+  <div class="item">
     <div class="row"><b>LoveNeverDies — Legal Loves Tech Hackathon, Bavarian Ministry of Justice challenge</b><span>Aug 2026</span></div>
     <ul>
       <li>Built an end-to-end encrypted estate assistant for bereaved families (React, TypeScript, Supabase) in ten days with a team of lawyers, guided by a <b>141-node</b> legal decision tree.</li>
       <li>Zero-trust design where the server only stores ciphertext: hybrid post-quantum key exchange and signatures (ML-KEM + X25519, ML-DSA + Ed25519), AES-256-GCM and a Shamir-secret-shared vault.</li>
-      <li>Mapped <b>10,813</b> German postcodes to their <b>611</b> probate courts, so families see at once where to file.</li>
+      <li class="np">Mapped <b>10,813</b> German postcodes to their <b>611</b> probate courts, so families see at once where to file.</li>
     </ul>
   </div>
   <div class="item">
@@ -110,7 +116,7 @@
     <div class="row"><b><a href="https://emanuelmedinaaraujo.github.io/EmanuelMedinaWebsite/papers/6d-object-pose-estimation.pdf">6D Object Pose Estimation for Robotics</a> — seminar paper (IEEE format)</b><span>Apr – Jul 2026</span></div>
     <ul><li>Surveyed methods from geometric registration to zero-shot foundation models; identified hybrid architectures (zero-shot initialization plus fast local tracking) as the most viable direction.</li></ul>
   </div>
-  <div class="item">
+  <div class="item np">
     <div class="row"><b><a href="https://emanuelmedinaaraujo.github.io/EmanuelMedinaWebsite/papers/numerical-inverse-kinematics.pdf">Numerical Inverse Kinematics in Cluttered Environments</a> — seminar paper</b><span>Apr – Jul 2023</span></div>
   </div>
 

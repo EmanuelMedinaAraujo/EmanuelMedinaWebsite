@@ -1,14 +1,13 @@
 # Emanuel Medina
 
-> Emanuel André Medina Araujo is a software engineer in Munich, Germany. He has shipped production software at Vector Informatik since March 2021, first on DYNA4 (a virtual driving-test simulator, Java / Eclipse RCP) and since November 2024 on VSceneCreator (a 3D OpenDRIVE road editor, Unity / C#). He holds a B.Sc. in Computer Science from the Technical University of Munich (TUM, application area Physics, 2020–2026) and is studying for an M.Sc. in Informatics at TUM (since October 2026, graduation expected 2028).
-
-Availability: up to 18 hours per week alongside his master's, in Munich.
+> Emanuel André Medina Araujo is a software engineer in Munich, Germany. He has shipped production software at Vector Informatik since March 2021, first on DYNA4 (a virtual driving-test simulator, Java / Eclipse RCP) and since November 2024 on vSceneCreator (a 3D OpenDRIVE road editor, Unity / C#). He holds a B.Sc. in Computer Science from the Technical University of Munich (TUM, application area Physics, 2020–2026) and is studying for an M.Sc. in Computer Science at TUM (since October 2026, graduation expected 2028).
 
 ## Why Emanuel stands out
 
-- **Five-plus years of real production experience while studying.** He contributed to five major DYNA4 releases (5.0 → 9.0) and helped ship VSceneCreator alphas 0.1 → 0.4, working directly with Product Management on design, implementation, bug fixing and tests.
-- **Measurable performance work.** Restructured VSceneCreator's scene model to load only visible and needed objects: up to 70% faster switching into edit mode. Batched object creation: 10% faster file loading with lower memory use. Improved the Unity/Rider integration: 10% faster asset refresh.
-- **Architecture ownership.** Designed VSceneCreator's read-only Explore Mode (hierarchical overview tree, dynamic tooltips, segregated editing features), and in DYNA4 a trace-signal alias system with its own file format, persistence layer, validation and quickfixes.
+- **Five-plus years of real production experience while studying.** He contributed to nine DYNA4 releases (6.0 to 9.1) and helped take vSceneCreator from its first alpha (0.1) to the stable 1.0 release (December 2026), working directly with Product Management on design, implementation, bug fixing and tests.
+- **Measurable performance work.** Restructured vSceneCreator's scene model to load only visible and needed objects: up to 70% faster switching into edit mode. Batched object creation: 10% faster file loading with lower memory use. Improved the Unity/Rider integration: 10% faster asset refresh.
+- **Architecture ownership.** Designed vSceneCreator's read-only Explore Mode (hierarchical overview tree, dynamic tooltips, segregated editing features), and in DYNA4 a trace-signal alias system with its own file format, persistence layer, validation and quickfixes.
+- **AI products.** At HackaTUM 2026 his team built LearnAssist, an always-on AI tutor that sees what the student is pointing at and answers by voice with short Socratic questions instead of the answer; it won Reply’s “AI on Campus” track. He built the voice pipeline (voice-activity detection with pre-roll, streaming speech recognition, sentence-by-sentence speech synthesis), interruption handling that keeps only what the user actually heard, the tutor and app work, benchmarks, and Docker deployment on AWS.
 - **Security and cryptography depth.** In a ten-day hackathon with a team of lawyers (Bavarian Ministry of Justice challenge) he built LoveNeverDies, an end-to-end encrypted estate assistant with a zero-trust design: hybrid post-quantum key exchange and signatures (ML-KEM + X25519, ML-DSA + Ed25519), AES-256-GCM, and a Shamir-secret-shared vault. The server only ever stores ciphertext. The app maps all 10,813 German postcodes to their 611 probate courts and guides families with a 141-node legal decision tree written with the lawyers. The design also covers concurrent key rotation (row-locked lease plus compare-and-swap) and a Shamir vault that opens only on proof of key reconstruction.
 - **Distributed systems and networking.** SchafPlay, a peer-to-peer card game live on GitHub Pages, runs over WebRTC with no signalling server. Devices pair through compressed SDP invite codes (paste, QR or link), and a host-authoritative engine redacts per-player state so opponents' hands never go over the wire. Version 1.0.0 is released.
 - **Robotics and machine learning.** His bachelor thesis compared learning-based inverse kinematics solvers in PyTorch: MLP, LSTM, hybrid and probabilistic heads, and PPO reinforcement learning, trained through differentiable forward kinematics. A direct-angle MLP solved 100% of 10,000 test problems within tolerance for 2- and 3-DOF arms, in about 155 µs per inference; PPO solved only 56–70% despite 45–50 million training steps. He also wrote two seminar papers: a survey on 6D object pose estimation for robotics (2026) and a survey of numerical inverse kinematics methods in cluttered environments (2023).
@@ -23,17 +22,18 @@ Availability: up to 18 hours per week alongside his master's, in Munich.
 
 ## Experience
 
-- Vector Informatik GmbH, Working Student Software Engineer, VSceneCreator (Unity/C#), Nov 2024 – present, Munich
+- Vector Informatik GmbH, Working Student Software Engineer, vSceneCreator (Unity/C#), Nov 2024 – present, Munich
 - Vector Informatik GmbH, Working Student Software Engineer, DYNA4 (Java/Eclipse RCP), Mar 2021 – Oct 2024, Munich
 
 ## Education
 
-- M.Sc. Informatics, Technical University of Munich, Oct 2026 – 2028 (expected)
+- M.Sc. Computer Science, Technical University of Munich, Oct 2026 – 2028 (expected)
 - B.Sc. Computer Science (application area Physics), Technical University of Munich, Oct 2020 – Aug 2026. Thesis: Learning-Based Inverse Kinematics
 - Abitur with MINT-EC certificate with distinction, Herzog-Christoph-Gymnasium Beilstein, 2020
 
 ## Projects
 
+- [LearnAssist](https://devpost.com/software/learassist): AI tutor, winner of Reply’s “AI on Campus” track at HackaTUM 2026. Demo video: https://www.youtube.com/watch?v=TepO4bxjA_Y; source: https://github.com/EmanuelMedinaAraujo/LearnAssist-public
 - [LoveNeverDies](https://github.com/EmanuelMedinaAraujo/LoveNeverDies): end-to-end encrypted estate assistant (React, TypeScript, Supabase), 2026
 - [SchafPlay](https://github.com/EmanuelMedinaAraujo/SchafPlay): offline-first peer-to-peer Schafkopf PWA over WebRTC, 2026. Play it at https://emanuelmedinaaraujo.github.io/SchafPlay/
 - [Learning-Based Inverse Kinematics](https://github.com/EmanuelMedinaAraujo/BachelorThesis): bachelor thesis, PyTorch, 2024
@@ -55,4 +55,3 @@ Availability: up to 18 hours per week alongside his master's, in Munich.
 - GitHub: https://github.com/EmanuelMedinaAraujo
 - LinkedIn: https://linkedin.com/in/Emanuel-Medina-Araujo
 - Location: Munich, Germany
-- Availability: up to 18 hours per week
