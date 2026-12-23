@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearnAssist · Emanuel Medina</title>
+<meta name="description" content="LearnAssist, an AI tutor that answers by voice with short questions, and the winner of Reply’s track at HackaTUM 2026: what it does and the voice loop Emanuel Medina built.">
+<meta name="robots" content="noindex">
+<meta name="author" content="Emanuel Medina Araujo">
+<meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d2022" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/IBMPlexSans-normal-300-700-sub.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:300 700;font-display:swap;src:url(../../assets/fonts/IBMPlexSans-normal-300-700-sub.woff2) format('woff2')}
+</style>
+<link rel="stylesheet" href="styles.css?v=6">
+<script>document.documentElement.classList.add('js')</script>
+<script src="script.js?v=6" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-swim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="7.5" r="2.2"/><path d="M3.5 13.5 12 10.5l2.5 2.5M12 10.5 9.5 6 6 7.5"/><path d="M2 17.5c1.6 0 2-1.2 3.5-1.2s1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.6 1.2 2.5 1.2M2 21.5c1.6 0 2-1.2 3.5-1.2s1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.6 1.2 2.5 1.2"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.8"/><circle cx="18.5" cy="16" r="3.8"/><path d="M5.5 16 9.3 9.2h6.9L11.7 16H5.5M9.3 9.2l2.4 6.8M16.2 9.2l2.3 6.8M16.2 9.2l-.6-2.4h2.3M8.2 7.2h2.6M9.3 9.2 9 7.2"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.3" r="2.2"/><path d="M13.6 8 11 13.4l3.6 2.4-1.4 5.4M11 13.4l-2.3 3.4-3.7.6M13.2 8.8l3 1.9 2.4-1.3M13.2 8.8l-3.2.9-2 2.4"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="./">Emanuel Medina</a>
+  <nav aria-label="Pages">
+    <a href="projects.html" aria-current="true">Projects</a>
+    <a href="vector.html">Vector</a>
+    <a href="about.html">About</a>
+  </nav>
+  <details class="menu">
+    <summary aria-label="Pages menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></summary>
+    <nav class="menu-panel" aria-label="Pages">
+      <a href="./">Home</a>
+      <a href="projects.html" aria-current="true">Projects</a>
+      <a href="vector.html">Vector</a>
+      <a href="about.html">About</a>
+      <a href="../../cv/Emanuel-Medina-CV.pdf" download>Download CV</a>
+    </nav>
+  </details>
+  <a class="quiet" href="../../cv/Emanuel-Medina-CV.pdf" download>CV</a>
+  <a class="btn btn-sm" href="mailto:medina.emanuel@proton.me">Email me</a>
+</header>
+
+<main id="main">
+  <header class="phead case">
+    <div class="band-in">
+      <p class="crumb"><a href="projects.html"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Projects</a></p>
+      <h1>LearnAssist</h1>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="On this page"><div class="subnav-in"><a href="#overview">Overview</a><a href="#how-the-voice-loop-works">How the voice loop works</a></div></nav>
+
+  <article class="ch" id="overview" aria-labelledby="la-h">
+    <figure class="pic grey">
+      <img class="shot" src="../../assets/learnassist-demo-800.webp" srcset="../../assets/learnassist-demo-800.webp 800w, ../../assets/learnassist-demo.webp 1280w" sizes="(min-width: 960px) 40vw, 86vw" width="1280" height="720" fetchpriority="high" decoding="async" alt="LearnAssist on an iPad: a handwritten linear system, with the tutor’s red laser pointer circling two lines. Next to it the title: Introducing LearnAssist, a tutor that helps you think.">
+      <figcaption class="credit">From the demo video</figcaption>
+    </figure>
+    <div class="txt">
+      <p class="by">HackaTUM 2026, with a team</p>
+      <h2 id="la-h">A tutor that helps you think instead of giving the answer</h2>
+      <p><b>Winner of Reply’s “AI on Campus” track.</b> LearnAssist sees what you write on a worksheet with Apple Pencil and answers out loud with short questions, never the answer, while a red laser pointer circles the line it means.</p>
+      <p><b>My part:</b> the voice pipeline, the tutor and app work, benchmarks, and Docker deployment on AWS.</p>
+      <p class="links">
+        <a href="https://www.youtube.com/watch?v=TepO4bxjA_Y" rel="noopener" target="_blank">Demo video<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://devpost.com/software/learassist" rel="noopener" target="_blank">Devpost<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://github.com/EmanuelMedinaAraujo/LearnAssist-public" rel="noopener" target="_blank">Source<span class="sr-only"> (opens in a new tab)</span></a>
+      </p>
+      <div class="more">
+        <h3 id="how-the-voice-loop-works">How the voice loop works</h3>
+          <ol>
+            <li>You write on a worksheet PDF with Apple Pencil and ask out loud.</li>
+            <li>A decision model works out whether you are talking to the tutor.</li>
+            <li>The tutor answers by voice with short Socratic questions, while the laser pointer circles the line it talks about.</li>
+            <li>Talk over it or say “stop”, and it remembers only what you actually heard.</li>
+            <li>It uses your own lecture material (retrieval).</li>
+          </ol>
+          <p>My pipeline: voice-activity detection with pre-roll, streaming speech recognition, sentence-by-sentence speech synthesis delivered in order, and interruption handling that estimates how much of a sentence was heard.</p>
+          <p>It was also entered in IMC’s “Tech for Good” track.</p>
+        </div>
+    </div>
+  </article>
+
+  <nav class="pager" aria-label="More pages"><a class="pg-prev" href="thesis.html" rel="prev"><span>Previous</span>Bachelor thesis</a><a class="pg-next" href="loveneverdies.html" rel="next"><span>Next</span>LoveNeverDies</a></nav>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 Emanuel Medina · <a href="../../cv/">CV as a web page</a></p>
+  <p>DYNA4 and vSceneCreator footage and screenshots: <a class="src" href="https://www.vector.com/en/product/dyna4/dyna4-releases/" rel="noopener" target="_blank">Vector&nbsp;Informatik<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+</footer>
+</body>
+</html>

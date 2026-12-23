@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SchafPlay · Emanuel Medina</title>
+<meta name="description" content="SchafPlay, the Bavarian card game Schafkopf as a web app that runs peer to peer: the pairing design, trade-offs and testing.">
+<meta name="robots" content="noindex">
+<meta name="author" content="Emanuel Medina Araujo">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1f2224">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/BarlowCondensed-normal-600-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Barlow-normal-400-sub.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(../../assets/fonts/Barlow-normal-400-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(../../assets/fonts/Barlow-normal-500-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(../../assets/fonts/Barlow-normal-600-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(../../assets/fonts/BarlowCondensed-normal-500-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(../../assets/fonts/BarlowCondensed-normal-600-sub.woff2) format('woff2')}
+</style>
+<link rel="stylesheet" href="styles.css?v=6">
+<script>document.documentElement.classList.add('js')</script>
+<script src="script.js?v=6" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-swim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="7.5" r="2.2"/><path d="M3.5 13.5 12 10.5l2.5 2.5M12 10.5 9.5 6 6 7.5"/><path d="M2 17.5c1.6 0 2-1.2 3.5-1.2s1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.6 1.2 2.5 1.2M2 21.5c1.6 0 2-1.2 3.5-1.2s1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.6 1.2 2.5 1.2"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.8"/><circle cx="18.5" cy="16" r="3.8"/><path d="M5.5 16 9.3 9.2h6.9L11.7 16H5.5M9.3 9.2l2.4 6.8M16.2 9.2l2.3 6.8M16.2 9.2l-.6-2.4h2.3M8.2 7.2h2.6M9.3 9.2 9 7.2"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.3" r="2.2"/><path d="M13.6 8 11 13.4l3.6 2.4-1.4 5.4M11 13.4l-2.3 3.4-3.7.6M13.2 8.8l3 1.9 2.4-1.3M13.2 8.8l-3.2.9-2 2.4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></symbol>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-h" d="M0 0 10 5 0 10z"/></marker>
+  <marker id="arrow-hl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-h hl" d="M0 0 10 5 0 10z"/></marker>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="./">Emanuel Medina</a>
+    <nav class="nav" aria-label="Pages">
+      <a href="projects.html" aria-current="true">Projects</a>
+      <a href="vector.html">Vector</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-quiet btn-sm" href="mailto:medina.emanuel@proton.me">Email<span class="wo">&nbsp;me</span></a>
+    <details class="menu">
+      <summary aria-label="Pages menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <nav class="menu-panel" aria-label="Pages">
+        <a href="./">Home</a>
+        <a href="projects.html" aria-current="true">Projects</a>
+        <a href="vector.html">Vector</a>
+        <a href="about.html">About</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <header class="phead case">
+    <div class="wrap">
+      <p class="crumb"><a href="projects.html"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Projects</a></p>
+      <h1>SchafPlay</h1>
+      <p class="ctx">Version 1.0.0 · React, TypeScript, WebRTC</p>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="On this page"><div class="subnav-in"><a href="#overview">Overview</a><a href="#pairing-two-phones">Pairing</a><a href="#choices-and-trade-offs">Trade-offs</a><a href="#testing-and-trust">Testing</a></div></nav>
+  <section class="sec case-top" id="overview" aria-labelledby="overview-h">
+    <div class="wrap">
+      <h2 class="sr-only" id="overview-h">Overview</h2>
+      <div class="spread la">
+        <figure class="shot">
+          <a class="zoom" href="../../assets/schafplay-table.webp" aria-label="Enlarge the SchafPlay screenshot">
+            <img src="../../assets/schafplay-table-960.webp" srcset="../../assets/schafplay-table-640.webp 640w, ../../assets/schafplay-table-960.webp 960w, ../../assets/schafplay-table.webp 1266w" sizes="(min-width: 1240px) 680px, (min-width: 900px) 54vw, calc(100vw - 40px)" width="1266" height="585" fetchpriority="high" decoding="async" alt="A SchafPlay round in progress: three computer players around a wooden table in an Alpine meadow have played their cards, and the player’s hand of eight cards is fanned out at the bottom.">
+          </a>
+          <figcaption>A round in progress against three computer players.</figcaption>
+        </figure>
+        <div class="spread-text">
+          <p>Schafkopf, the Bavarian card game. Play it solo or with a friend on the same Wi&#8209;Fi, with computer players filling the empty seats, and no accounts, servers or signalling infrastructure to run. Two devices connect directly through a QR code or link, and each device only ever receives its own cards. Version 1.0.0 is live.</p>
+          <div class="links">
+            <a class="lnk" href="https://emanuelmedinaaraujo.github.io/SchafPlay/" rel="noopener" target="_blank">Play it<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="lnk" href="https://github.com/EmanuelMedinaAraujo/SchafPlay" rel="noopener" target="_blank">Source on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec case-detail" aria-label="Details">
+    <div class="wrap">
+      <div class="detail">
+
+    
+    <h2 id="pairing-two-phones">Pairing two phones</h2>
+    <figure class="diagram">
+      <svg class="dg-wide" viewBox="0 0 640 210" role="img" aria-labelledby="dg-sp">
+        <title id="dg-sp">The host runs the game engine and sends a compressed invite code to the guest; the guest replies with a code; then a WebRTC data channel carries redacted state to the guest and actions back. AI seats feed the engine.</title>
+        <g>
+          <rect class="d-box hl" x="20" y="40" width="190" height="110" rx="4"/><text class="d-t" x="36" y="66">Host browser</text><text class="d-s" x="36" y="86">GameEngine</text><text class="d-s" x="36" y="104">rules.ts · redaction</text><text class="d-s" x="36" y="122">IndexedDB replays</text>
+          <rect class="d-box" x="430" y="40" width="190" height="110" rx="4"/><text class="d-t" x="446" y="66">Guest browser</text><text class="d-s" x="446" y="86">renders redacted</text><text class="d-s" x="446" y="104">state only</text>
+          <rect class="d-box" x="20" y="168" width="190" height="36" rx="4"/><text class="d-s" x="36" y="191">AI seats 2 &amp; 4 → engine</text>
+          <path class="d-a" d="M210 30H428" marker-end="url(#arrow)"/><text class="d-l" x="236" y="22">1 · invite code (paste / QR / link)</text>
+          <path class="d-a" d="M430 162H212" marker-end="url(#arrow)"/><text class="d-l" x="276" y="178">2 · reply code</text>
+          <path class="d-a hl" d="M210 80H428" marker-end="url(#arrow-hl)"/><text class="d-l" x="240" y="72">redacted state · DataChannel</text>
+          <path class="d-a hl" d="M430 112H212" marker-end="url(#arrow-hl)"/><text class="d-l" x="284" y="128">player actions</text>
+        </g>
+      </svg>
+      <svg class="dg-tall" viewBox="0 0 340 246" role="img" aria-label="The host runs the game engine and sends an invite code to the guest; the guest replies with a code; then a WebRTC data channel carries redacted state to the guest and player actions back. AI seats feed the host’s engine."><g><rect class="d-box hl" x="2" y="30" width="112" height="150" rx="4"/><text class="d-t" x="14" y="54">Host browser</text><text class="d-s" x="14" y="72">GameEngine</text><text class="d-s" x="14" y="89">rules.ts</text><text class="d-s" x="14" y="106">redaction</text><text class="d-s" x="14" y="123">replays</text><rect class="d-box" x="226" y="30" width="112" height="150" rx="4"/><text class="d-t" x="236" y="54">Guest browser</text><text class="d-s" x="236" y="72">renders</text><text class="d-s" x="236" y="89">redacted</text><text class="d-s" x="236" y="106">state only</text><path class="d-a" d="M114 60H224" marker-end="url(#arrow)"/><text class="d-l" x="120" y="52">1 · invite code</text><path class="d-a" d="M226 98H116" marker-end="url(#arrow)"/><text class="d-l" x="120" y="90">2 · reply code</text><path class="d-a hl" d="M114 136H224" marker-end="url(#arrow-hl)"/><text class="d-l" x="120" y="128">redacted state</text><path class="d-a hl" d="M226 170H116" marker-end="url(#arrow-hl)"/><text class="d-l" x="120" y="162">player actions</text><rect class="d-box" x="2" y="204" width="112" height="36" rx="4"/><text class="d-s" x="14" y="227">AI seats 2 &amp; 4</text><path class="d-a" d="M58 204V183" marker-end="url(#arrow)"/></g></svg>
+      <figcaption>No signalling server: the SDP itself travels as a compact code.</figcaption>
+    </figure>
+    <ul>
+      <li>The host creates a WebRTC offer and data channel. The SDP is minified, deflated and base64url-encoded into a compact invite code.</li>
+      <li>The guest receives it by paste, QR code or link and returns a reply code. The host accepts it and the data channel opens.</li>
+      <li>The game engine runs only on the host. A single <code>processAction</code> entry point validates every move, and AI moves take the same path.</li>
+      <li>Before anything is sent, <code>redactStateFor</code> replaces other players’ hands with placeholders and hides the Sauspiel partner until it’s revealed.</li>
+      <li>Every game is recorded to IndexedDB for trick-by-trick replay analysis.</li>
+    </ul>
+    <h2 id="choices-and-trade-offs">Choices and trade-offs</h2>
+    <ul class="decisions">
+      <li><b>No signalling server and no STUN</b>Zero infrastructure to run: two browsers and a code.<span class="to">Trade-off: LAN-first by design, with Tailscale documented for remote play.</span></li>
+      <li><b>A host-authoritative engine with one redaction boundary</b>Opponents’ hands never go over the wire, and the host overwrites the guest’s player ID, so values from the wire are never trusted.</li>
+      <li><b>Minify SDP before compressing</b>Only per-session entropy is kept (ICE credentials, DTLS fingerprint, candidates) and the rest is regenerated on decode, which keeps invite codes compact.</li>
+      <li><b><code>rules.ts</code> as the single source of legality</b>The engine, UI and AI can never disagree about which card is playable.</li>
+      <li><b>Pause on disconnect</b>Re-pairing attaches a fresh transport to the same game session.</li>
+    </ul>
+    <h2 id="testing-and-trust">Testing and trust</h2>
+    <ul>
+      <li>A seeded, dependency-free shuffle (mulberry32 + Fisher–Yates), so automated end-to-end runs can reproduce identical deals.</li>
+      <li>Treating the host as potentially hostile: every inbound string path is sanitised, and avatars are the only peer data that reaches an <code>&lt;img&gt;</code>.</li>
+      <li>A data-channel heartbeat detects dead links.</li>
+    </ul>
+    <p class="stack">Built with React 19, TypeScript, Vite, WebRTC, CompressionStream, IndexedDB, Service Worker, Playwright and GitHub Actions.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager wrap" aria-label="More pages"><a class="pg-prev" href="loveneverdies.html" rel="prev"><span>Previous</span>LoveNeverDies</a><a class="pg-next" href="fitfinder.html" rel="next"><span>Next</span>FitFinder</a></nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 Emanuel Medina · <a href="../../cv/">CV as a web page</a></span>
+    <span>DYNA4 and vSceneCreator footage and screenshots: <a class="src" href="https://www.vector.com/en/product/dyna4/dyna4-releases/" rel="noopener" target="_blank">Vector&nbsp;Informatik<span class="sr-only"> (opens in a new tab)</span></a>.</span>
+  </div>
+</footer>
+
+<dialog class="zoomed" aria-label="Enlarged image"><button class="icon-btn close" type="button" aria-label="Close enlarged image"><svg aria-hidden="true"><use href="#i-close"/></svg></button></dialog>
+</body>
+</html>

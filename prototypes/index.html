@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Redesign prototypes — Emanuel Medina</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root { color-scheme: light dark; --bg: #e7e9e5; --card: #f6f7f4; --ink: #111314; --mute: #4a5054; --acc: #ff6a13; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1d2022; --card: #2b2e31; --ink: #f3f4f1; --mute: #b3b8ba; } }
+  * { box-sizing: border-box; margin: 0; min-width: 0; }
+  body { font: 17px/1.55 "Barlow", system-ui, sans-serif; background: var(--bg); color: var(--ink); padding: clamp(40px, 7vw, 96px) max(5vw, 16px) 80px; overflow-x: clip; }
+  header, ul { max-width: 1240px; margin-inline: auto; }
+  header { margin-bottom: clamp(40px, 5vw, 64px); }
+  h1 { font: 600 clamp(36px, 5vw, 52px)/1.05 "Barlow Condensed", sans-serif; }
+  header p { color: var(--mute); max-width: 60ch; margin-top: 16px; }
+  ul { list-style: none; padding: 0; display: grid; gap: clamp(20px, 3vw, 32px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
+  li { position: relative; background: var(--card); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s; }
+  li:hover { transform: translateY(-3px); }
+  li:focus-within { outline: 2px solid var(--acc); outline-offset: 4px; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .body { padding: 24px 28px 28px; }
+  h2 { font: 600 30px/1.05 "Barlow Condensed", sans-serif; }
+  h2 a { color: inherit; text-decoration: none; }
+  h2 a::after { content: ""; position: absolute; inset: 0; }
+  h2 a:focus-visible { outline: none; }
+  .body p { color: var(--mute); margin-top: 8px; max-width: 52ch; }
+  @media (prefers-reduced-motion: reduce) { li { transition: none; } li:hover { transform: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Two redesigns</h1>
+  <p>Same facts in both. Each opens with a short hello, two facts (latest project, work), Email and CV, and a short DYNA4 clip that starts right away. Projects and Vector are pages of short cards; each card opens one project’s own page with the full write-up. Orange marks the page you are on and the section you are reading.</p>
+</header>
+<ul>
+  <li>
+    <img src="previews/a-cinematic.webp" width="960" height="600" alt="Prototype A: a dark first screen where a DYNA4 clip of a red car on a golden mountain road fills the background, with the greeting “Hi, I’m Emanuel.”, two short facts and the buttons on the left.">
+    <div class="body"><h2><a href="a-cinematic/">A · Launch page</a></h2><p>Dark and big type over the DYNA4 clip. Picture cards lead to one page per project; the thesis arm is drawn live next to the results.</p></div>
+  </li>
+  <li>
+    <img src="previews/c-chapters.webp" width="960" height="600" alt="Prototype C: a light page split in two, with the DYNA4 clip of a red car on a mountain road filling the left panel, and the greeting “Hi, I’m Emanuel.” with two short facts on the right.">
+    <div class="body"><h2><a href="c-chapters/">C · Chapters</a></h2><p>One hard problem per band, stated in plain words, with its picture on a flat colour panel that stays in view while you read. The clip opens the home page; the thesis arm sits next to its results.</p></div>
+  </li>
+  <li>
+    <img src="previews/current.webp" width="960" height="600" alt="The current site: headline on the left, 3D robot arm workcell on the right.">
+    <div class="body"><h2><a href="../">Current site</a></h2><p>For comparison.</p></div>
+  </li>
+</ul>
+</body>
+</html>

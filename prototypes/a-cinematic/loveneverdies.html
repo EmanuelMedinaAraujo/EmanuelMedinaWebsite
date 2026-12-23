@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LoveNeverDies · Emanuel Medina</title>
+<meta name="description" content="LoveNeverDies, an end-to-end encrypted app for families after a death, built in ten days with a team of lawyers: the encryption design and its trade-offs.">
+<meta name="robots" content="noindex">
+<meta name="author" content="Emanuel Medina Araujo">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1f2224">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/BarlowCondensed-normal-600-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Barlow-normal-400-sub.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(../../assets/fonts/Barlow-normal-400-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(../../assets/fonts/Barlow-normal-500-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(../../assets/fonts/Barlow-normal-600-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(../../assets/fonts/BarlowCondensed-normal-500-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(../../assets/fonts/BarlowCondensed-normal-600-sub.woff2) format('woff2')}
+</style>
+<link rel="stylesheet" href="styles.css?v=6">
+<script>document.documentElement.classList.add('js')</script>
+<script src="script.js?v=6" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-swim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="7.5" r="2.2"/><path d="M3.5 13.5 12 10.5l2.5 2.5M12 10.5 9.5 6 6 7.5"/><path d="M2 17.5c1.6 0 2-1.2 3.5-1.2s1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.6 1.2 2.5 1.2M2 21.5c1.6 0 2-1.2 3.5-1.2s1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.6 1.2 2.5 1.2"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.8"/><circle cx="18.5" cy="16" r="3.8"/><path d="M5.5 16 9.3 9.2h6.9L11.7 16H5.5M9.3 9.2l2.4 6.8M16.2 9.2l2.3 6.8M16.2 9.2l-.6-2.4h2.3M8.2 7.2h2.6M9.3 9.2 9 7.2"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.3" r="2.2"/><path d="M13.6 8 11 13.4l3.6 2.4-1.4 5.4M11 13.4l-2.3 3.4-3.7.6M13.2 8.8l3 1.9 2.4-1.3M13.2 8.8l-3.2.9-2 2.4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></symbol>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-h" d="M0 0 10 5 0 10z"/></marker>
+  <marker id="arrow-hl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-h hl" d="M0 0 10 5 0 10z"/></marker>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="./">Emanuel Medina</a>
+    <nav class="nav" aria-label="Pages">
+      <a href="projects.html" aria-current="true">Projects</a>
+      <a href="vector.html">Vector</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-quiet btn-sm" href="mailto:medina.emanuel@proton.me">Email<span class="wo">&nbsp;me</span></a>
+    <details class="menu">
+      <summary aria-label="Pages menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <nav class="menu-panel" aria-label="Pages">
+        <a href="./">Home</a>
+        <a href="projects.html" aria-current="true">Projects</a>
+        <a href="vector.html">Vector</a>
+        <a href="about.html">About</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <header class="phead case">
+    <div class="wrap">
+      <p class="crumb"><a href="projects.html"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Projects</a></p>
+      <h1>LoveNeverDies</h1>
+      <p class="ctx">Legal Loves Tech Hackathon, Aug 2026 · React, TypeScript, Supabase</p>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="On this page"><div class="subnav-in"><a href="#overview">Overview</a><a href="#encryption-and-data-flow">Encryption</a><a href="#choices-and-trade-offs">Trade-offs</a><a href="#key-rotation-and-sync">Key rotation</a></div></nav>
+  <section class="sec case-top" id="overview" aria-labelledby="overview-h">
+    <div class="wrap">
+      <h2 class="sr-only" id="overview-h">Overview</h2>
+      <div class="spread lnd">
+        <figure class="fig phones4 shot">
+      <img src="../../assets/loveneverdies-tasks-360.webp" width="360" height="613" fetchpriority="high" decoding="async" alt="LoveNeverDies: the list of all tasks after a death, each with its progress and who it is assigned to.">
+      <img src="../../assets/loveneverdies-pairing-360.webp" width="360" height="613" loading="lazy" decoding="async" alt="LoveNeverDies: the pairing code and spoken check code for adding a relative’s device.">
+      <img src="../../assets/loveneverdies-task-360.webp" width="360" height="613" loading="lazy" decoding="async" alt="LoveNeverDies: one task, refusing the inheritance, with its deadline and a search for the court responsible.">
+      <img src="../../assets/loveneverdies-result-360.webp" width="360" height="613" loading="lazy" decoding="async" alt="LoveNeverDies: the result of the question tree for someone who does not want the inheritance, with the deadline and the next steps.">
+      <figcaption>The app is in German: the task list, pairing a relative’s device, one task with the court responsible for it, and a result of the legal question tree.</figcaption>
+    </figure>
+        <div class="spread-text">
+          <p>An encrypted app that guides grieving families through the paperwork after a death. We built it in ten days with a team of lawyers, for a Bavarian Ministry of Justice challenge.</p>
+          <p>Bereaved families, often older and not tech-savvy, have to handle certificates of inheritance, a six&#8209;week renunciation window, probate courts and wills, and share highly sensitive documents while doing it. The app turns this into a task list. The legal decision tree behind it has 141 nodes and 80 outcomes, written by the team’s lawyers, and the court lookup covers 611 probate courts.</p>
+          <p>Everything is encrypted on the family’s own devices, with post-quantum key exchange and signatures, so not even the server can read it.</p>
+          <div class="links"><a class="lnk" href="https://github.com/EmanuelMedinaAraujo/LoveNeverDies" rel="noopener" target="_blank">Source on GitHub<span class="sr-only"> (opens in a new tab)</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec case-detail" aria-label="Details">
+    <div class="wrap">
+      <div class="detail">
+
+    
+    
+    <h2 id="encryption-and-data-flow">Encryption and data flow</h2>
+    <figure class="diagram">
+      <svg class="dg-wide" viewBox="5 0 630 200" role="img" aria-labelledby="dg-lnd">
+        <title id="dg-lnd">Data flow: the React PWA encrypts on the device, queues ciphertext in IndexedDB and syncs it to Supabase Postgres with row-level security; other family devices are notified via Realtime; Clerk issues JWTs.</title>
+        <g>
+          <rect class="d-box hl" x="6" y="30" width="110" height="58" rx="4"/><text class="d-t" x="18" y="55">React PWA</text><text class="d-s" x="18" y="73">device keys</text>
+          <rect class="d-box" x="136" y="30" width="110" height="58" rx="4"/><text class="d-t" x="148" y="55">core/crypto</text><text class="d-s" x="148" y="73">ML-KEM · AES</text>
+          <rect class="d-box" x="266" y="30" width="110" height="58" rx="4"/><text class="d-t" x="278" y="55">IndexedDB</text><text class="d-s" x="278" y="73">offline queue</text>
+          <rect class="d-box hl" x="510" y="30" width="124" height="58" rx="4"/><text class="d-t" x="522" y="55">Supabase</text><text class="d-s" x="522" y="73">Postgres + RLS</text>
+          <rect class="d-box" x="510" y="140" width="124" height="54" rx="4"/><text class="d-t" x="522" y="164">Family device</text><text class="d-s" x="522" y="181">decrypts locally</text>
+          <rect class="d-box" x="266" y="140" width="110" height="54" rx="4"/><text class="d-t" x="278" y="164">Clerk</text><text class="d-s" x="278" y="181">auth</text>
+          <path class="d-a" d="M116 59H134" marker-end="url(#arrow)"/>
+          <path class="d-a" d="M246 59H264" marker-end="url(#arrow)"/>
+          <path class="d-a hl" d="M376 59H508" marker-end="url(#arrow-hl)"/>
+          <text class="d-l" x="442" y="49" text-anchor="middle">ciphertext only</text>
+          <path class="d-a" d="M572 88V138" marker-end="url(#arrow)"/><text class="d-l" x="581" y="118">realtime</text>
+          <path class="d-a" d="M376 167H442V114H530V91" marker-end="url(#arrow)"/><text class="d-l" x="409" y="157" text-anchor="middle">JWT</text>
+        </g>
+      </svg>
+      <svg class="dg-tall" viewBox="0 0 340 392" role="img" aria-label="Data flow, top to bottom: the React PWA encrypts on the device, queues ciphertext in IndexedDB and syncs it to Supabase Postgres with row-level security; other family devices are notified via Realtime; Clerk issues JWTs."><g><rect class="d-box hl" x="1" y="4" width="338" height="54" rx="4"/><text class="d-t" x="13" y="28">React PWA</text><text class="d-s" x="13" y="46">device keys</text><path class="d-a" d="M170 58V78" marker-end="url(#arrow)"/><rect class="d-box" x="1" y="80" width="338" height="54" rx="4"/><text class="d-t" x="13" y="104">core/crypto</text><text class="d-s" x="13" y="122">ML-KEM · AES-GCM</text><path class="d-a" d="M170 134V154" marker-end="url(#arrow)"/><rect class="d-box" x="1" y="156" width="338" height="54" rx="4"/><text class="d-t" x="13" y="180">IndexedDB</text><text class="d-s" x="13" y="198">offline queue</text><path class="d-a hl" d="M170 210V242" marker-end="url(#arrow-hl)"/><text class="d-l" x="180" y="230">ciphertext only</text><rect class="d-box hl" x="1" y="244" width="338" height="54" rx="4"/><text class="d-t" x="13" y="268">Supabase</text><text class="d-s" x="13" y="286">Postgres + RLS</text><path class="d-a" d="M81 298V330" marker-end="url(#arrow)"/><text class="d-l" x="91" y="318">realtime</text><path class="d-a" d="M259 332V301" marker-end="url(#arrow)"/><text class="d-l" x="269" y="320">JWT</text><rect class="d-box" x="1" y="332" width="160" height="54" rx="4"/><text class="d-t" x="13" y="356">Family device</text><text class="d-s" x="13" y="374">decrypts locally</text><rect class="d-box" x="179" y="332" width="160" height="54" rx="4"/><text class="d-t" x="191" y="356">Clerk</text><text class="d-s" x="191" y="374">auth</text></g></svg>
+      <figcaption>Encryption happens on the device. The server only sees ciphertext, versions and signatures.</figcaption>
+    </figure>
+    <ul>
+      <li>Each device generates hybrid <b>ML-KEM-768 + X25519</b> (key exchange) and <b>ML-DSA-65 + Ed25519</b> (signature) keypairs. Keys are non-extractable and never leave the device.</li>
+      <li>Key hierarchy: device key → case key → per-item data keys (<b>AES-256-GCM</b>), with separate keys for private items and the vault.</li>
+      <li>Offline-first: writes land in an IndexedDB queue and sync as ciphertext to Supabase Postgres, guarded by row-level security. Clerk issues the JWTs.</li>
+      <li>Sync is a version check plus a delta fetch above a per-case watermark, triggered by a Realtime “doorbell” with 30-second polling as fallback.</li>
+      <li>The vault key is <b>Shamir-split</b> so that ⌈2n/3⌉ of n relatives must cooperate. An Edge Function verifies both signatures before release.</li>
+      <li>Device pairing uses an 8-character rendezvous code plus a spoken 6-digit check derived from both public keys.</li>
+    </ul>
+    <h2 id="choices-and-trade-offs">Choices and trade-offs</h2>
+    <ul class="decisions">
+      <li><b>Hybrid KEM and signatures</b>An attacker has to break a classical and a post-quantum algorithm.<span class="to">Trade-off: 64 extra bytes per signature.</span></li>
+      <li><b>Per-item data keys</b>Key rotation re-wraps 32-byte keys instead of re-encrypting payloads: “a few kilobytes instead of hundreds of megabytes”.</li>
+      <li><b>The vault opens on proof of reconstruction, not on a release counter</b>A validly signed but bogus share can’t flip a living person’s case.</li>
+      <li><b>No recovery phrase</b>Access is re-granted by relatives rather than restored from a secret.<span class="to">Trade-off: losing your only device means waiting for a relative to re-grant access.</span></li>
+      <li><b>No statute citations in the UI</b>The app should guide, not read as legal advice (ADR-0003).</li>
+    </ul>
+    <h2 id="key-rotation-and-sync">Key rotation and sync</h2>
+    <ul>
+      <li>Concurrent key rotation: a 2-minute row-locked lease plus compare-and-swap on the key generation.</li>
+      <li>Sync ordering: <code>bigserial</code> was rejected because it skips updates and can commit out of order. It was replaced by a per-case counter under row lock and a trigger that forbids un-deleting tombstones.</li>
+      <li>A threat model that documents ten accepted limits explicitly, e.g. that same-origin XSS could decrypt everything.</li>
+    </ul>
+    <p class="stack">Built with React 19, TypeScript, Vite, PWA, Supabase, Postgres RLS, Edge Functions, Clerk, @noble/post-quantum, WebCrypto, Vitest, PGlite and Playwright.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager wrap" aria-label="More pages"><a class="pg-prev" href="learnassist.html" rel="prev"><span>Previous</span>LearnAssist</a><a class="pg-next" href="schafplay.html" rel="next"><span>Next</span>SchafPlay</a></nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 Emanuel Medina · <a href="../../cv/">CV as a web page</a></span>
+    <span>DYNA4 and vSceneCreator footage and screenshots: <a class="src" href="https://www.vector.com/en/product/dyna4/dyna4-releases/" rel="noopener" target="_blank">Vector&nbsp;Informatik<span class="sr-only"> (opens in a new tab)</span></a>.</span>
+  </div>
+</footer>
+
+<dialog class="zoomed" aria-label="Enlarged image"><button class="icon-btn close" type="button" aria-label="Close enlarged image"><svg aria-hidden="true"><use href="#i-close"/></svg></button></dialog>
+</body>
+</html>

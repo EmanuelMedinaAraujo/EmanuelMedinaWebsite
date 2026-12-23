@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How robot arms learn to reach · Emanuel Medina</title>
+<meta name="description" content="Emanuel Medina’s bachelor thesis: a PyTorch pipeline that learns inverse kinematics for arbitrary robot arms, with results and 95% intervals for every model.">
+<meta name="robots" content="noindex">
+<meta name="author" content="Emanuel Medina Araujo">
+<meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d2022" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/IBMPlexSans-normal-300-700-sub.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:300 700;font-display:swap;src:url(../../assets/fonts/IBMPlexSans-normal-300-700-sub.woff2) format('woff2')}
+</style>
+<link rel="stylesheet" href="styles.css?v=6">
+<script>document.documentElement.classList.add('js')</script>
+<script src="script.js?v=6" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-swim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="7.5" r="2.2"/><path d="M3.5 13.5 12 10.5l2.5 2.5M12 10.5 9.5 6 6 7.5"/><path d="M2 17.5c1.6 0 2-1.2 3.5-1.2s1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.6 1.2 2.5 1.2M2 21.5c1.6 0 2-1.2 3.5-1.2s1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.6 1.2 2.5 1.2"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.8"/><circle cx="18.5" cy="16" r="3.8"/><path d="M5.5 16 9.3 9.2h6.9L11.7 16H5.5M9.3 9.2l2.4 6.8M16.2 9.2l2.3 6.8M16.2 9.2l-.6-2.4h2.3M8.2 7.2h2.6M9.3 9.2 9 7.2"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.3" r="2.2"/><path d="M13.6 8 11 13.4l3.6 2.4-1.4 5.4M11 13.4l-2.3 3.4-3.7.6M13.2 8.8l3 1.9 2.4-1.3M13.2 8.8l-3.2.9-2 2.4"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="./">Emanuel Medina</a>
+  <nav aria-label="Pages">
+    <a href="projects.html" aria-current="true">Projects</a>
+    <a href="vector.html">Vector</a>
+    <a href="about.html">About</a>
+  </nav>
+  <details class="menu">
+    <summary aria-label="Pages menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></summary>
+    <nav class="menu-panel" aria-label="Pages">
+      <a href="./">Home</a>
+      <a href="projects.html" aria-current="true">Projects</a>
+      <a href="vector.html">Vector</a>
+      <a href="about.html">About</a>
+      <a href="../../cv/Emanuel-Medina-CV.pdf" download>Download CV</a>
+    </nav>
+  </details>
+  <a class="quiet" href="../../cv/Emanuel-Medina-CV.pdf" download>CV</a>
+  <a class="btn btn-sm" href="mailto:medina.emanuel@proton.me">Email me</a>
+</header>
+
+<main id="main">
+  <header class="phead case">
+    <div class="band-in">
+      <p class="crumb"><a href="projects.html"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Projects</a></p>
+      <h1>Learning-based inverse kinematics</h1>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="On this page"><div class="subnav-in"><a href="#overview">Overview</a><a href="#method-and-results">Method and results</a></div></nav>
+
+  <article class="ch flip" id="overview" aria-labelledby="thesis-h">
+    <div class="pic deep thesis-pic">
+      <button class="reel-btn arm-btn" type="button" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause animation</span></button>
+      <div class="arm-box">
+        <div class="stage" aria-hidden="true">
+        <svg class="arm-static" viewBox="0 0 600 300" preserveAspectRatio="xMidYMax meet" focusable="false"><path class="arm-env" d="M62 276A238 238 0 0 1 538 276"/><path class="arm-ground" d="M0 290.5H600"/><path class="smp up" d="M300.0 276.0L290.0 181.3L374.1 164.7L431.0 169.3M300.0 276.0L290.0 181.3L374.8 169.6L428.0 190.4M300.0 276.0L285.8 181.9L363.3 145.2L406.8 108.2M300.0 276.0L280.2 182.9L344.9 126.8L397.8 105.2M300.0 276.0L289.8 181.3L361.3 134.2L418.3 138.8M300.0 276.0L298.7 180.8L384.1 174.3L439.6 187.8M300.0 276.0L302.4 180.8L386.0 162.1L439.6 182.0M300.0 276.0L289.3 181.4L373.2 164.0L429.6 173.1M300.0 276.0L291.0 181.2L376.2 171.8L433.3 171.7"/><path class="smp down" d="M300.0 276.0L391.0 248.1L372.0 164.6L429.1 162.5M300.0 276.0L390.1 245.1L378.2 160.3L435.3 158.7M300.0 276.0L387.1 237.5L376.1 152.5L431.0 136.6M300.0 276.0L389.3 243.0L382.8 157.5L439.9 156.9M300.0 276.0L384.0 231.3L368.8 146.9L424.8 135.6M300.0 276.0L379.2 223.2L340.2 146.9L396.2 135.6M300.0 276.0L388.7 241.4L354.6 162.8L411.7 160.6M300.0 276.0L388.5 240.9L350.1 164.3L404.9 148.1M300.0 276.0L390.2 245.5L395.9 160.0L452.4 168.3"/><path class="arm-tgt" d="M439.9 157a9 9 0 1 0 -18 0a9 9 0 1 0 18 0M414.9 157h9M437.9 157h9M430.9 141v9M430.9 164v9"/><path class="arm-base" d="M274 290L282.84 276H317.16L326 290Z"/><path class="arm-link" stroke-width="17.9" d="M300.0 276.0L291.8 181.2"/><path class="arm-link" stroke-width="13.8" d="M291.8 181.2L373.8 156.3"/><path class="arm-link" stroke-width="10" d="M373.8 156.3L419.7 156.9"/><path class="arm-grip" d="M431.0 150.0L419.8 149.9L419.6 163.9L430.8 164.0"/><circle class="arm-joint" cx="300.0" cy="276.0" r="11.9"/><circle class="arm-joint" cx="291.8" cy="181.2" r="9.5"/><circle class="arm-joint" cx="373.8" cy="156.3" r="7.1"/><text class="lbl" x="272" y="176" text-anchor="end">elbow up</text><text class="lbl" x="404" y="266">elbow down</text></svg>
+        <canvas class="arm-cv"></canvas>
+      </div>
+        <p class="arm-cap" aria-hidden="true">An illustration, not data: one target, two ways to bend the arm to reach it.</p>
+        <p class="sr-only">A drawing of a three&#8209;joint robot arm reaching for a target. Faint arms around it sample its two solutions, elbow up and elbow down: the problem behind my thesis. On a computer it follows your pointer, on a phone your finger.</p>
+      </div>
+      <figure class="chart">
+        <figcaption class="chart-t">Share of 10,000 test reaches solved, three&#8209;joint arm</figcaption>
+        <ol class="bars">
+          <li class="win"><span class="m">Direct MLP</span><span class="b"><i style="width:100%"></i><b class="ci" style="--lo:100.00;--hi:100.00"><span class="sr-only">, 95% interval 100.00 to 100.00</span></b></span><span class="v">100%</span></li>
+          <li><span class="m">Gaussian mixture (MLP)</span><span class="b"><i style="width:99.72%"></i><b class="ci" style="--lo:99.70;--hi:99.73"><span class="sr-only">, 95% interval 99.70 to 99.73</span></b></span><span class="v">99.72%</span></li>
+          <li><span class="m">Normal (LSTM)</span><span class="b"><i style="width:93.25%"></i><b class="ci" style="--lo:93.24;--hi:93.26"><span class="sr-only">, 95% interval 93.24 to 93.26</span></b></span><span class="v">93.25%</span></li>
+          <li><span class="m">Gaussian mixture (LSTM)</span><span class="b"><i style="width:92.99%"></i><b class="ci" style="--lo:92.91;--hi:93.10"><span class="sr-only">, 95% interval 92.91 to 93.10</span></b></span><span class="v">92.99%</span></li>
+          <li><span class="m">Normal (reparam.)</span><span class="b"><i style="width:75.59%"></i><b class="ci" style="--lo:75.59;--hi:75.60"><span class="sr-only">, 95% interval 75.59 to 75.60</span></b></span><span class="v">75.59%</span></li>
+          <li><span class="m">PPO (RL)</span><span class="b"><i style="width:56.45%"></i><span class="sr-only">, no interval reported</span></span><span class="v">56.45%</span></li>
+          <li><span class="m">Beta</span><span class="b"><i style="width:8.48%"></i><b class="ci" style="--lo:8.06;--hi:8.73"><span class="sr-only">, 95% interval 8.06 to 8.73</span></b></span><span class="v">8.48%</span></li>
+        </ol>
+        <p class="chart-n">Mean of 5 training runs. The tick at each bar’s end spans the 95% interval: under 0.7 points for every model, so most look like one line. PPO: no interval reported.</p>
+      </figure>
+    </div>
+    <div class="txt">
+      <p class="by">Bachelor thesis, TUM, 2024 · Python, PyTorch</p>
+      <h2 id="thesis-h">How should a robot arm bend to reach a point?</h2>
+      <p>To grab something, a robot arm has to work out how to bend each joint. I built a PyTorch pipeline that learns this for arbitrary arms. Its loss runs through differentiable forward kinematics, so it needs no labelled answers.</p>
+      <p>With it I compared direct and probabilistic networks against reinforcement learning (PPO), on 10,000 test reaches per arm.</p>
+      <p class="links">
+        <a href="../../papers/learning-based-inverse-kinematics.pdf">Thesis (PDF, 46 pages)</a>
+        <a href="https://github.com/EmanuelMedinaAraujo/BachelorThesis" rel="noopener" target="_blank">Source on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+      </p>
+      <div class="more">
+        <h3 id="method-and-results">Method and results</h3>
+          <p><b>Setup.</b> The networks never see a correct answer. They get an arm’s geometry (Denavit–Hartenberg parameters) and a goal, and predict the joint angles; the loss is measured where the hand ends up, through differentiable forward kinematics. Random arms (link lengths 0.3–0.5) and reachable goals are generated synthetically, so one model learns arbitrary arms rather than a single robot.</p>
+          <p><b>What I compared.</b> Plain and recurrent networks (MLP, LSTM, a hybrid of both), probabilistic outputs (Normal, Beta, Gaussian mixture) and PPO, a reinforcement-learning method (Stable-Baselines3). Hydra configs, Optuna for hyperparameter search, Weights &amp; Biases for tracking, and bootstrapped summaries.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <caption>Share of 10,000 test reaches solved within 0.01 tolerance (mean of 5 training runs, with its 95% bootstrap interval below), and time per single solve</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col" class="num">2 joints</th><th scope="col" class="num">3 joints</th><th scope="col" class="num">Time per solve (2 / 3 joints)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Direct MLP<small class="tm">154 / 157&nbsp;µs per solve</small></th><td class="num">100%<small>100.00–100.00</small></td><td class="num">100%<small>100.00–100.00</small></td><td class="num">154 / 157&nbsp;µs</td></tr>
+                <tr><th scope="row">Gaussian mixture (MLP)<small class="tm">269 / 337&nbsp;µs per solve</small></th><td class="num">99.94%<small>99.93–99.94</small></td><td class="num">99.72%<small>99.70–99.73</small></td><td class="num">269 / 337&nbsp;µs</td></tr>
+                <tr><th scope="row">Normal (LSTM)<small class="tm">474 / 526&nbsp;µs per solve</small></th><td class="num">99.96%<small>99.96–99.96</small></td><td class="num">93.25%<small>93.24–93.26</small></td><td class="num">474 / 526&nbsp;µs</td></tr>
+                <tr><th scope="row">Gaussian mixture (LSTM)<small class="tm">366 / 514&nbsp;µs per solve</small></th><td class="num">67.71%<small>67.54–67.83</small></td><td class="num">92.99%<small>92.91–93.10</small></td><td class="num">366 / 514&nbsp;µs</td></tr>
+                <tr><th scope="row">Normal (manual reparam.)<small class="tm">321 / 372&nbsp;µs per solve</small></th><td class="num">97.5%<small>97.50–97.50</small></td><td class="num">75.59%<small>75.59–75.60</small></td><td class="num">321 / 372&nbsp;µs</td></tr>
+                <tr><th scope="row">PPO (reinforcement learning)<small class="tm">444 / 465&nbsp;µs per solve</small></th><td class="num">69.98%<small>no interval</small></td><td class="num">56.45%<small>no interval</small></td><td class="num">444 / 465&nbsp;µs</td></tr>
+                <tr><th scope="row">Beta<small class="tm">207 / 257&nbsp;µs per solve</small></th><td class="num">5.19%<small>5.09–5.44</small></td><td class="num">8.48%<small>8.06–8.73</small></td><td class="num">207 / 257&nbsp;µs</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><b>Findings.</b> The direct MLP was the most accurate and the fastest; the best one from Optuna had hidden layers [2048, 256, 2048], Adam and batch size 512. Inverse kinematics is multimodal (several joint configurations reach the same goal), which motivated the Gaussian-mixture heads, but in practice the direct model handled it best. Some probabilistic heads collapsed (Beta: 5–8%), and PPO still solved only 56–70% after 45–50 million training steps: reinforcement learning is built for multi-step tasks, while inverse kinematics is a single prediction.</p>
+          <figure class="plates">
+            <img src="../../assets/thesis-lstm-arms.webp" width="484" height="456" loading="lazy" decoding="async" alt="Plot from the thesis: several 3-joint arm poses sampled from the LSTM’s predicted distribution, fanning out from the origin; some end on the goal at (−0.8, 1.0), others elsewhere.">
+            <img src="../../assets/thesis-lstm-heatmap.webp" width="565" height="456" loading="lazy" decoding="async" alt="Heatmap from the thesis: density of the end-effector positions those poses reach, with the strongest peak on the goal and two weaker peaks away from it.">
+            <figcaption>A 3-joint arm reaching for (−0.8, 1.0): poses sampled from an LSTM’s Gaussian-mixture prediction, and where they put the hand. Average miss: 11.9&nbsp;mm. Plots from the thesis.</figcaption>
+          </figure>
+          <p><b>Scope.</b> A solo project: about 4.7k lines of Python and 217 commits.</p>
+          <p><b>Earlier work.</b> A year before, with the same advisor and supervisor, I wrote a seminar paper on the classic step-by-step methods that let an arm reach a target without hitting obstacles around it: <a href="../../papers/numerical-inverse-kinematics.pdf">Numerical inverse kinematics in cluttered environments (PDF, 11 pages)</a>.</p>
+        </div>
+    </div>
+  </article>
+
+  <nav class="pager" aria-label="More pages"><a class="pg-prev" href="projects.html"><span>Back to</span>All projects</a><a class="pg-next" href="learnassist.html" rel="next"><span>Next</span>LearnAssist</a></nav>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 Emanuel Medina · <a href="../../cv/">CV as a web page</a></p>
+  <p>DYNA4 and vSceneCreator footage and screenshots: <a class="src" href="https://www.vector.com/en/product/dyna4/dyna4-releases/" rel="noopener" target="_blank">Vector&nbsp;Informatik<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+</footer>
+</body>
+</html>
