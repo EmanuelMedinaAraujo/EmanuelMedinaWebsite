@@ -73,7 +73,7 @@
       new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(v);
       document.addEventListener('visibilitychange', sync);
       still.addEventListener('change', () => { if (still.matches) { want = false; label(); sync(); } });
-      label(); sync();
+      label(); // the observer's first report starts the clip, after the first paint
     }
   }
 
@@ -89,7 +89,7 @@
     const TAU = Math.PI * 2, N = 14;              // samples per family
     const SIG = [.07, .12, .2];                     // spread per joint (rad): an illustration, not fitted to anything
     // The field is asphalt in both colour schemes, so the colours are fixed.
-    const INK = '#f4f5f2', UP = [255, 106, 19], DOWN = [214, 218, 214];
+    const INK = '#f4f5f2', UP = [214, 218, 214], DOWN = [255, 106, 19];
     const LINE = 'rgba(244,245,242,.16)', MUTE = 'rgba(244,245,242,.5)', LABEL = 'rgba(244,245,242,.78)';
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
     const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -181,7 +181,7 @@
           ctx.moveTo(ox, oy); ctx.lineTo(X(p[0]), Y(p[1])); ctx.lineTo(X(p[2]), Y(p[3])); ctx.lineTo(X(p[4]), Y(p[5]));
           tips.push(p[4], p[5]);
         }
-        ctx.strokeStyle = mix(f.up, .34 + .14 * f.up); ctx.lineWidth = 1.3; ctx.stroke();
+        ctx.strokeStyle = mix(f.up, .34 + .14 * (1 - f.up)); ctx.lineWidth = 1.3; ctx.stroke();
         ctx.fillStyle = mix(f.up, .8);
         ctx.beginPath();
         for (let i = 0; i < tips.length; i += 2) { ctx.moveTo(X(tips[i]) + 2, Y(tips[i + 1])); ctx.arc(X(tips[i]), Y(tips[i + 1]), 2, 0, TAU); }

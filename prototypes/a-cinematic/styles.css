@@ -136,7 +136,7 @@ h1{color:var(--ink);font:600 clamp(48px,6vw,88px)/1 var(--display);letter-spacin
 .sec+.sec{padding-top:0}
 .ctx{color:var(--mute);font-weight:500;margin-bottom:12px}
 .spread{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,88px);align-items:center}
-.spread+.spread,.spread+.rows{margin-top:clamp(96px,11vw,160px)}
+.spread+.spread{margin-top:clamp(96px,11vw,160px)}
 .spread-text>p:not(.ctx){margin-top:18px}
 .spread-text h3+p{margin-top:20px}
 .spread.la{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
@@ -166,10 +166,6 @@ h1{color:var(--ink);font:600 clamp(48px,6vw,88px)/1 var(--display);letter-spacin
 .bars li:hover .bar i{filter:brightness(1.15)}
 
 /* quiet rows for the smaller items */
-.rows{border-top:1px solid var(--line)}
-.rows li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px clamp(24px,4vw,64px);padding:36px 0;border-bottom:1px solid var(--line)}
-.rows h3{font:600 22px/1.25 var(--sans)}
-.rows .lnk{margin-top:6px}
 
 .points{margin-top:22px;display:grid;gap:12px}
 .points li{position:relative;padding-left:22px}
@@ -177,19 +173,8 @@ h1{color:var(--ink);font:600 clamp(48px,6vw,88px)/1 var(--display);letter-spacin
 
 /* Vector band */
 .vec{padding-top:0}
-.band{position:relative;display:flex;align-items:flex-end;min-height:clamp(520px,74vh,800px);margin-bottom:clamp(96px,11vw,160px);overflow:hidden}
-.band-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--bg) 0%,rgba(31,34,36,0) 16%),linear-gradient(0deg,var(--bg) 0%,rgba(31,34,36,.82) 26%,rgba(31,34,36,.25) 58%,rgba(31,34,36,0) 80%),linear-gradient(90deg,rgba(31,34,36,.7) 0%,rgba(31,34,36,0) 60%)}
-.band-text{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,6vw,88px)}
-.band-text h2{margin-bottom:20px}
-.band-text p{max-width:56ch;color:var(--ink);font-size:clamp(17px,1.4vw,20px)}
-.band.plain{min-height:0;margin-bottom:clamp(72px,8vw,120px)}
-.band.plain::before{content:none}
-.band.plain .band-text{padding-bottom:0}
-.band.plain .band-text p{color:var(--soft)}
 
 /* side projects */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
 .card h3{margin-top:28px;font-size:clamp(28px,2.4vw,34px)}
 .card p{margin-top:12px}
 .card .links{margin-top:12px}
@@ -295,7 +280,6 @@ dialog.zoomed .close{position:absolute;right:10px;top:10px;background:rgba(31,34
 
 /* ---------- smaller screens ---------- */
 @media (max-width:1060px){
-  .cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .card:last-child{grid-column:1/-1}
   .card:last-child .card-fig{height:260px}
 }
@@ -320,14 +304,11 @@ dialog.zoomed .close{position:absolute;right:10px;top:10px;background:rgba(31,34
   h1,.hero h1{font-size:clamp(40px,13.6vw,72px)}
   .cta{gap:10px}
   .cta .btn{flex:1 1 auto}
-  .rows li{grid-template-columns:minmax(0,1fr);padding:28px 0}
   .bars li{grid-template-columns:minmax(0,108px) minmax(0,1fr) 58px;gap:10px}
   .bars .m{font-size:15px}
   .tri-legs li{grid-template-columns:26px 40px minmax(0,1fr) 64px;gap:10px}
   .tri-legs svg{width:26px;height:26px}
-  .cards{grid-template-columns:minmax(0,1fr)}
   .card-fig{height:260px}
-  .band{min-height:0;display:block;margin-bottom:72px}
   .fig.phones4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tbl{font-size:14px}
   .tbl th,.tbl td{padding:8px 5px}
@@ -467,3 +448,5 @@ html:not(.js) .subnav{top:0}
 /* the greeting under the name */
 .hello{margin-top:20px;max-width:32em;color:var(--ink);font-size:clamp(19px,1.55vw,23px);line-height:1.5;text-wrap:pretty}
 .hello+.facts{margin-top:26px}
+/* the LearnAssist card keeps the "Introducing LearnAssist" title clear of the left edge */
+.chap-fig img[src*="learnassist-demo"]{object-position:0 50%}

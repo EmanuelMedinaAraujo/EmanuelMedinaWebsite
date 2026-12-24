@@ -99,7 +99,7 @@
       new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(v);
       document.addEventListener('visibilitychange', sync);
       still.addEventListener('change', () => { if (still.matches) { want = false; label(); sync(); } });
-      label(); sync();
+      label(); // the observer's first report starts the clip, after the first paint
     }
   }
 

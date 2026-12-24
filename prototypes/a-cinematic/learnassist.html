@@ -19,9 +19,9 @@
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(../../assets/fonts/BarlowCondensed-normal-500-sub.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(../../assets/fonts/BarlowCondensed-normal-600-sub.woff2) format('woff2')}
 </style>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
-<script src="script.js?v=6" defer></script>
+<script src="script.js?v=7" defer></script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -129,7 +129,7 @@
         </g>
       </svg>
       <svg class="dg-tall" viewBox="0 0 340 366" role="img" aria-label="Voice loop, top to bottom: voice-activity detection with pre-roll, streaming speech recognition, a decision model that checks whether you are talking to the tutor, the tutor with retrieval over your lecture material, and speech synthesis sentence by sentence. Talking over it interrupts the speech, and the tutor keeps only what you heard."><g><rect class="d-box hl" x="4" y="4" width="190" height="54" rx="4"/><text class="d-t" x="16" y="28">Voice in</text><text class="d-s" x="16" y="46">VAD, pre-roll</text><path class="d-a" d="M60 58V78" marker-end="url(#arrow)"/><rect class="d-box hl" x="4" y="80" width="190" height="54" rx="4"/><text class="d-t" x="16" y="104">Speech → text</text><text class="d-s" x="16" y="122">streaming</text><path class="d-a" d="M60 134V154" marker-end="url(#arrow)"/><rect class="d-box hl" x="4" y="156" width="190" height="54" rx="4"/><text class="d-t" x="16" y="180">Decision</text><text class="d-s" x="16" y="198">to the tutor?</text><path class="d-a" d="M60 210V230" marker-end="url(#arrow)"/><rect class="d-box hl" x="4" y="232" width="190" height="54" rx="4"/><text class="d-t" x="16" y="256">Tutor</text><text class="d-s" x="16" y="274">asks questions</text><path class="d-a" d="M60 286V306" marker-end="url(#arrow)"/><rect class="d-box hl" x="4" y="308" width="190" height="54" rx="4"/><text class="d-t" x="16" y="332">Text → speech</text><text class="d-s" x="16" y="350">per sentence</text><path class="d-a hl" d="M150 307V289" marker-end="url(#arrow-hl)"/><text class="d-l" x="158" y="301">keeps what you heard</text><rect class="d-box" x="210" y="232" width="118" height="54" rx="4"/><text class="d-t" x="220" y="256">Retrieval</text><text class="d-s" x="220" y="274">lecture material</text><path class="d-a" d="M210 259H197" marker-end="url(#arrow)"/><path class="d-a hl" d="M194 31H334V335H197" marker-end="url(#arrow-hl)"/><text class="d-l" x="206" y="52">talk over it</text><text class="d-l" x="206" y="66">or say “stop”</text></g></svg>
-      <figcaption>Highlighted: the parts I built.</figcaption>
+      <figcaption>Highlighted: the parts I worked on.</figcaption>
     </figure>
     <h2 id="my-part">My part</h2>
     <ul>
@@ -137,11 +137,6 @@
       <li>Interruption handling that estimates how much of a sentence you heard, so the tutor remembers only that.</li>
       <li>The tutor and app work, benchmarks, and Docker deployment on AWS.</li>
     </ul>
-    <figure class="fig solo la-fig">
-      <img src="../../assets/learnassist-ipad.webp" srcset="../../assets/learnassist-ipad-400.webp 400w, ../../assets/learnassist-ipad.webp 640w" sizes="(min-width: 760px) 400px, calc(100vw - 40px)" width="640" height="720" loading="lazy" decoding="async" alt="LearnAssist on an iPad: a handwritten linear system, with the tutor’s red laser pointer circling two lines.">
-      <figcaption>The red laser pointer circles the lines the tutor is asking about.</figcaption>
-    </figure>
-    <p class="note">LearnAssist was also entered in IMC’s “Tech for Good” track.</p>
       </div>
     </div>
   </section>
