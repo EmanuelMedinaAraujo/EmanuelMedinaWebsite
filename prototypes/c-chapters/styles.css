@@ -356,8 +356,22 @@ html:not(.js) .subnav { top: 0; }
 .chap-fig.phones { display: flex; justify-content: center; align-items: flex-end; gap: 14px; padding: 22px 22px 0; background: var(--deep); }
 .chap-fig.phones img { width: auto; height: 100%; object-fit: cover; object-position: top; border-radius: 10px 10px 0 0; }
 .chap:hover .chap-fig.phones img { transform: translateY(-6px); }
-.also-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: clamp(32px, 4vw, 48px); }
-.also-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* big links under a section's cards: a rule on top, large type, an arrow at the end */
+.big-links { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); margin-top: clamp(48px, 5vw, 80px); }
+.big-links a { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding-top: 20px; border-top: 1px solid var(--line-2); font-size: clamp(22px, 2.1vw, 30px); line-height: 1.2; font-weight: 600; letter-spacing: -.015em; text-decoration: none; transition: border-color .2s; }
+.big-links svg { width: .9em; height: .9em; flex: none; color: var(--acc-ink); transition: transform .2s; }
+.big-links a:hover { border-top-color: var(--acc); }
+.big-links a:hover svg { transform: translateX(6px); }
+@media (max-width: 700px) { .big-links { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+/* About on the home page: two cards that open the About page */
+.about-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); margin-top: clamp(36px, 4vw, 56px); }
+.acard { padding: clamp(28px, 3.2vw, 44px); border-radius: 12px; background: var(--grey); transition: background-color .2s; }
+.acard:hover { background: color-mix(in srgb, var(--grey), var(--ink) 5%); }
+.acard-ic { display: flex; gap: 16px; margin-bottom: clamp(22px, 2.4vw, 30px); color: var(--acc-ink); }
+.acard-ic svg { width: 36px; height: 36px; }
+.chap.acard .by { margin: 0 0 6px; }
+.acard h3 { text-wrap: balance; }
+@media (max-width: 900px) { .about-cards { grid-template-columns: minmax(0, 1fr); } }
 .paper { max-width: 760px; margin-top: clamp(48px, 6vw, 80px); padding-top: 24px; border-top: 1px solid var(--line); color: var(--soft); }
 .paper a { color: var(--ink); font-weight: 600; text-decoration-color: var(--acc); text-underline-offset: 5px; }
 /* a project's page: back link and name above the chapter */

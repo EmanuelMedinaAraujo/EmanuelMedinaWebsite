@@ -14,7 +14,7 @@
 <style>
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:300 700;font-display:swap;src:url(../../assets/fonts/IBMPlexSans-normal-300-700-sub.woff2) format('woff2')}
 </style>
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -33,12 +33,13 @@
   "knowsAbout":["Machine learning","Deep learning","Reinforcement learning","PyTorch","Robotics","Software engineering"]
 }
 </script>
-<script src="script.js?v=7" defer></script>
+<script src="script.js?v=8" defer></script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-grad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7M22 9.5V15"/></symbol>
   <symbol id="i-swim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="7.5" r="2.2"/><path d="M3.5 13.5 12 10.5l2.5 2.5M12 10.5 9.5 6 6 7.5"/><path d="M2 17.5c1.6 0 2-1.2 3.5-1.2s1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.6 1.2 2.5 1.2M2 21.5c1.6 0 2-1.2 3.5-1.2s1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.6 1.2 2.5 1.2"/></symbol>
   <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.8"/><circle cx="18.5" cy="16" r="3.8"/><path d="M5.5 16 9.3 9.2h6.9L11.7 16H5.5M9.3 9.2l2.4 6.8M16.2 9.2l2.3 6.8M16.2 9.2l-.6-2.4h2.3M8.2 7.2h2.6M9.3 9.2 9 7.2"/></symbol>
   <symbol id="i-run" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.3" r="2.2"/><path d="M13.6 8 11 13.4l3.6 2.4-1.4 5.4M11 13.4l-2.3 3.4-3.7.6M13.2 8.8l3 1.9 2.4-1.3M13.2 8.8l-3.2.9-2 2.4"/></symbol>
@@ -137,7 +138,32 @@
           <span class="go" aria-hidden="true">Read more<svg><use href="#i-arrow"/></svg></span>
         </li>
       </ul>
-      <p class="also-links"><a href="projects.html">All projects</a><a href="vector.html">All of my work at Vector</a></p>
+      <ul class="big-links">
+        <li><a href="projects.html">All projects<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="vector.html">All of my work at Vector<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="about" aria-labelledby="about-h">
+    <div class="band-in">
+      <h2 id="about-h">About</h2>
+      <ul class="about-cards">
+        <li class="chap acard">
+          <span class="acard-ic" aria-hidden="true"><svg><use href="#i-grad"/></svg></span>
+          <p class="by">Studying</p>
+          <h3><a href="about.html#education">M.Sc. Computer Science at TUM</a></h3>
+          <p>With machine learning as my main area. Before that, a B.Sc. in Computer Science with Physics, alongside part-time work at Vector.</p>
+          <span class="go" aria-hidden="true">Education and skills<svg><use href="#i-arrow"/></svg></span>
+        </li>
+        <li class="chap acard">
+          <span class="acard-ic" aria-hidden="true"><svg><use href="#i-swim"/></svg><svg><use href="#i-bike"/></svg><svg><use href="#i-run"/></svg></span>
+          <p class="by">Off the clock</p>
+          <h3><a href="about.html#off-the-clock">A full Ironman triathlon</a></h3>
+          <p>All three legs in one day, after two years of training. Besides that: marathon running, soccer, trombone and piano.</p>
+          <span class="go" aria-hidden="true">Read more<svg><use href="#i-arrow"/></svg></span>
+        </li>
+      </ul>
     </div>
   </section>
 
