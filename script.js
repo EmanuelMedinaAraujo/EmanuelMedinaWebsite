@@ -3,8 +3,8 @@
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* skeletons: each lazy picture keeps its placeholder sweep until it has loaded */
-  for (const im of document.querySelectorAll('img[loading=lazy]')) {
+  /* skeletons: each content picture keeps its placeholder sweep until it has loaded */
+  for (const im of document.querySelectorAll('img[decoding=async]')) {
     const done = () => im.classList.add('in');
     if (im.complete && im.naturalWidth) done();
     else { im.addEventListener('load', done, { once: true }); im.addEventListener('error', done, { once: true }); }
@@ -84,13 +84,15 @@
     const still = matchMedia('(prefers-reduced-motion: reduce)');
     if (v && btn && v.canPlayType && 'IntersectionObserver' in window) {
       const saveData = navigator.connection && navigator.connection.saveData;
-      let want = !still.matches && !saveData, onScreen = true;
+      // the pictures come first: the clip waits for the page's load event (poster and project pictures in),
+      // or 4 s at most, so a slow image never keeps it from starting
+      let want = !still.matches && !saveData, onScreen = true, loaded = document.readyState === 'complete';
       const label = () => {
         btn.querySelector('span').textContent = want ? 'Pause video' : 'Play video';
         btn.querySelector('use').setAttribute('href', want ? '#i-pause' : '#i-play');
       };
       const sync = () => {
-        const go = want && onScreen && !document.hidden;
+        const go = want && loaded && onScreen && !document.hidden;
         if (go && v.paused) { v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => { want = false; label(); }); }
         else if (!go && !v.paused) v.pause();
       };
@@ -99,7 +101,12 @@
       new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(v);
       document.addEventListener('visibilitychange', sync);
       still.addEventListener('change', () => { if (still.matches) { want = false; label(); sync(); } });
-      label(); // the observer's first report starts the clip, after the first paint
+      if (!loaded) {
+        const go = () => { if (!loaded) { loaded = true; sync(); } };
+        addEventListener('load', go, { once: true });
+        setTimeout(go, 4000);
+      }
+      label(); // the observer's first report starts the clip once the page has loaded
     }
   }
 
