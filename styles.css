@@ -386,3 +386,10 @@ html:not(.js) .deep-head .close{display:none}
   .col{margin:0 auto!important;width:100%!important}
   .sec{min-height:0!important;padding:8px 0!important}
 }
+
+/* Legal notice */
+.legal{max-width:68ch;margin:auto;padding:100px 20px 64px;overflow-wrap:anywhere;pointer-events:auto}
+.notice h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:24px 0}
+.notice h2{font-size:25px;line-height:1.2;margin:32px 0 12px}
+.notice p{margin:0 0 16px}
+.legal a{text-decoration:underline;text-underline-offset:.18em}

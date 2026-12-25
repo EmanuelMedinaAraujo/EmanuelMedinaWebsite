@@ -462,3 +462,10 @@ html:not(.js) .subnav{top:0}
 .hello+.facts{margin-top:26px}
 /* the LearnAssist card keeps the "Introducing LearnAssist" title clear of the left edge */
 .chap-fig img[src*="learnassist-demo"]{object-position:0 50%}
+
+/* Legal notice */
+.legal{max-width:68ch;margin:auto;padding:100px 20px 64px;overflow-wrap:anywhere;pointer-events:auto}
+.notice h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:24px 0}
+.notice h2{font-size:25px;line-height:1.2;margin:32px 0 12px}
+.notice p{margin:0 0 16px}
+.legal a{text-decoration:underline;text-underline-offset:.18em}
