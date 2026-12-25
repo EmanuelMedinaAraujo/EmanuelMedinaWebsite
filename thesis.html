@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How robot arms learn to reach · Emanuel Medina</title>
+<meta name="description" content="Emanuel Medina’s bachelor thesis: a PyTorch pipeline that learns inverse kinematics for arbitrary robot arms, with results and 95% intervals for every model.">
+<meta name="author" content="Emanuel Medina Araujo">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1f2224">
+<link rel="canonical" href="https://emanuelmedinaaraujo.github.io/EmanuelMedinaWebsite/thesis.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://emanuelmedinaaraujo.github.io/EmanuelMedinaWebsite/thesis.html">
+<meta property="og:title" content="How robot arms learn to reach · Emanuel Medina">
+<meta property="og:description" content="Emanuel Medina’s bachelor thesis: a PyTorch pipeline that learns inverse kinematics for arbitrary robot arms, with results and 95% intervals for every model.">
+<meta property="og:image" content="https://emanuelmedinaaraujo.github.io/EmanuelMedinaWebsite/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Emanuel Medina’s website: the greeting “Hi, I’m Emanuel.” over a DYNA4 clip of a car on a mountain road.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/BarlowCondensed-normal-600-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Barlow-normal-400-sub.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/Barlow-normal-400-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/Barlow-normal-500-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/Barlow-normal-600-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/BarlowCondensed-normal-500-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/BarlowCondensed-normal-600-sub.woff2) format('woff2')}
+</style>
+<link rel="stylesheet" href="styles.css?v=13">
+<script>document.documentElement.classList.add('js')</script>
+<script src="script.js?v=13" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-swim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="7.5" r="2.2"/><path d="M3.5 13.5 12 10.5l2.5 2.5M12 10.5 9.5 6 6 7.5"/><path d="M2 17.5c1.6 0 2-1.2 3.5-1.2s1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.6 1.2 2.5 1.2M2 21.5c1.6 0 2-1.2 3.5-1.2s1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.9 1.2 3.5 1.2 2-1.2 3.5-1.2 1.6 1.2 2.5 1.2"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.8"/><circle cx="18.5" cy="16" r="3.8"/><path d="M5.5 16 9.3 9.2h6.9L11.7 16H5.5M9.3 9.2l2.4 6.8M16.2 9.2l2.3 6.8M16.2 9.2l-.6-2.4h2.3M8.2 7.2h2.6M9.3 9.2 9 7.2"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.3" r="2.2"/><path d="M13.6 8 11 13.4l3.6 2.4-1.4 5.4M11 13.4l-2.3 3.4-3.7.6M13.2 8.8l3 1.9 2.4-1.3M13.2 8.8l-3.2.9-2 2.4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></symbol>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-h" d="M0 0 10 5 0 10z"/></marker>
+  <marker id="arrow-hl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-h hl" d="M0 0 10 5 0 10z"/></marker>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="./">Emanuel Medina</a>
+    <nav class="nav" aria-label="Pages">
+      <a href="./">Home</a>
+      <a href="projects.html" aria-current="true">Projects</a>
+      <a href="vector.html">Work</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn btn-quiet btn-sm" href="mailto:medina.emanuel@proton.me">Email<span class="wo">&nbsp;me</span></a>
+    <details class="menu">
+      <summary aria-label="Pages menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></summary>
+      <nav class="menu-panel" aria-label="Pages">
+        <a href="./">Home</a>
+        <a href="projects.html" aria-current="true">Projects</a>
+        <a href="vector.html">Work</a>
+        <a href="about.html">About</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <header class="phead case">
+    <div class="wrap">
+      <p class="crumb"><a href="projects.html"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Projects</a></p>
+      <h1>How robot arms learn to reach</h1>
+      <p class="ctx">Bachelor thesis, TUM, 2024</p>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="On this page"><div class="subnav-in"><a href="#overview">Overview</a><a href="#the-question">The question</a><a href="#training-without-labelled-answers">Training</a><a href="#results-for-both-arms">Results</a><a href="#what-i-learned">What I learned</a><a href="#earlier-work">Earlier work</a></div></nav>
+  <section class="sec case-top" id="overview" aria-labelledby="overview-h">
+    <div class="wrap">
+      <h2 class="sr-only" id="overview-h">Overview</h2>
+      <div class="spread thesis">
+        <div class="spread-text">
+          <p>To grab something, a robot arm has to work out how to bend each joint. I built a PyTorch pipeline that learns this for arbitrary arms. Its loss runs through differentiable forward kinematics, so it needs no labelled answers.</p>
+          <p>With it I compared direct and probabilistic networks against reinforcement learning (PPO), on 10,000 test reaches per arm.</p>
+          <div class="links">
+            <a class="lnk" href="papers/learning-based-inverse-kinematics.pdf">Thesis (PDF)</a>
+            <a class="lnk" href="https://github.com/EmanuelMedinaAraujo/BachelorThesis" rel="noopener" target="_blank">Source<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        <div class="thesis-figs">
+          <figure class="arm-fig">
+          <div class="fig-box" aria-hidden="true">
+  <!-- fig:start -->
+        <svg class="fig-svg" viewBox="-1.05 -1.08 1.9 1.18" aria-hidden="true" focusable="false">
+        
+          <g class="fig-axes"><path d="M-1.2 0H1.2M0 .42V-1.1M-1 .018L-1 -.018M-.5 .018L-.5 -.018M.5 .018L.5 -.018M1 .018L1 -.018M-.018 -.5L.018 -.5M-.018 -1L.018 -1"/><circle class="reach" r="1"/></g>
+          <g class="fig-dyn">
+          
+          
+            <g class="ghosts"><path class="g-w" style="opacity:0.41" d="M0 0L-.354 -.186L-.241 -.497L-.234 -.766"/><path class="g-w" style="opacity:1.00" d="M0 0L-.32 -.24L-.167 -.532L-.314 -.759"/><path class="g-c" style="opacity:0.39" d="M0 0L.15 -.371L-.094 -.593L-.309 -.758"/><path class="g-w" style="opacity:0.96" d="M0 0L-.267 -.298L-.077 -.568L-.261 -.766"/><path class="g-w" style="opacity:0.99" d="M0 0L-.203 -.345L-.001 -.605L-.105 -.854"/><path class="g-c" style="opacity:0.81" d="M0 0L.08 -.392L-.234 -.491L-.341 -.74"/><path class="g-w" style="opacity:0.97" d="M0 0L-.32 -.24L-.149 -.523L-.289 -.754"/><path class="g-c" style="opacity:0.71" d="M0 0L.139 -.375L-.184 -.444L-.383 -.625"/><path class="g-c" style="opacity:0.80" d="M0 0L.146 -.372L-.122 -.565L-.292 -.774"/><path class="g-w" style="opacity:0.47" d="M0 0L-.352 -.19L-.232 -.497L-.29 -.761"/><path class="g-c" style="opacity:0.41" d="M0 0L.121 -.381L-.132 -.594L-.328 -.779"/><path class="g-w" style="opacity:0.64" d="M0 0L-.344 -.205L-.22 -.511L-.332 -.757"/><path class="g-c" style="opacity:0.89" d="M0 0L.142 -.374L-.154 -.521L-.309 -.742"/><path class="g-w" style="opacity:0.60" d="M0 0L-.354 -.187L-.239 -.497L-.307 -.758"/><path class="g-c" style="opacity:0.59" d="M0 0L.01 -.4L-.314 -.465L-.504 -.657"/><path class="g-w" style="opacity:0.84" d="M0 0L-.351 -.191L-.211 -.49L-.283 -.75"/><path class="g-c" style="opacity:0.41" d="M0 0L.1 -.387L-.057 -.677L-.324 -.718"/><path class="g-c" style="opacity:0.76" d="M0 0L.128 -.379L-.17 -.521L-.339 -.732"/><path class="g-w" style="opacity:0.42" d="M0 0L-.339 -.212L-.2 -.511L-.326 -.75"/><path class="g-c" style="opacity:0.38" d="M0 0L.153 -.37L-.103 -.578L-.269 -.792"/><path class="g-c" style="opacity:0.89" d="M0 0L.108 -.385L-.042 -.679L-.3 -.759"/><path class="g-w" style="opacity:0.46" d="M0 0L-.314 -.248L-.136 -.527L-.249 -.772"/><path class="g-c" style="opacity:0.51" d="M0 0L.007 -.4L-.322 -.425L-.493 -.634"/><path class="g-c" style="opacity:0.37" d="M0 0L.136 -.376L-.066 -.637L-.003 -.9"/><path class="g-w" style="opacity:0.40" d="M0 0L-.358 -.177L-.363 -.507L-.301 -.77"/><path class="g-w" style="opacity:0.84" d="M0 0L-.37 -.152L-.362 -.482L-.36 -.752"/><path class="g-c" style="opacity:0.44" d="M0 0L.053 -.396L-.016 -.719L-.282 -.767"/><path class="g-w" style="opacity:0.90" d="M0 0L-.351 -.191L-.229 -.498L-.351 -.739"/><path class="g-w" style="opacity:0.45" d="M0 0L-.349 -.195L-.243 -.508L-.228 -.777"/><path class="g-w" style="opacity:0.41" d="M0 0L-.354 -.185L-.233 -.492L-.305 -.752"/><path class="g-c" style="opacity:0.37" d="M0 0L.144 -.373L-.05 -.641L-.292 -.76"/><path class="g-c" style="opacity:0.89" d="M0 0L.097 -.388L-.213 -.5L-.31 -.752"/><path class="g-c" style="opacity:0.75" d="M0 0L.125 -.38L-.067 -.649L-.315 -.755"/><path class="g-w" style="opacity:0.62" d="M0 0L-.27 -.295L-.123 -.591L-.347 -.742"/><path class="g-w" style="opacity:0.71" d="M0 0L-.269 -.296L-.104 -.582L-.315 -.75"/><path class="g-w" style="opacity:0.95" d="M0 0L-.347 -.199L-.197 -.493L-.315 -.736"/><path class="g-c" style="opacity:0.91" d="M0 0L.155 -.369L-.112 -.563L-.283 -.772"/><path class="g-w" style="opacity:0.38" d="M0 0L-.33 -.226L-.188 -.524L-.185 -.794"/><path class="g-c" style="opacity:0.63" d="M0 0L.14 -.375L-.165 -.5L-.43 -.556"/><path class="g-w" style="opacity:0.47" d="M0 0L-.364 -.166L-.395 -.494L-.326 -.755"/><path class="g-c" style="opacity:0.91" d="M0 0L.074 -.393L-.234 -.51L-.286 -.775"/><path class="g-c" style="opacity:0.96" d="M0 0L-.046 -.397L-.356 -.51L-.275 -.768"/><path class="g-c" style="opacity:0.37" d="M0 0L.057 -.396L-.059 -.705L-.325 -.752"/><path class="g-c" style="opacity:0.49" d="M0 0L.11 -.384L-.088 -.648L-.242 -.87"/><path class="e-w" style="opacity:0.41" d="M-.234 -.766L-.234 -.766"/><path class="e-w" style="opacity:1.00" d="M-.314 -.759L-.314 -.759"/><path class="e-c" style="opacity:0.39" d="M-.309 -.758L-.309 -.758"/><path class="e-w" style="opacity:0.96" d="M-.261 -.766L-.261 -.766"/><path class="e-w" style="opacity:0.99" d="M-.105 -.854L-.105 -.854"/><path class="e-c" style="opacity:0.81" d="M-.341 -.74L-.341 -.74"/><path class="e-w" style="opacity:0.97" d="M-.289 -.754L-.289 -.754"/><path class="e-c" style="opacity:0.71" d="M-.383 -.625L-.383 -.625"/><path class="e-c" style="opacity:0.80" d="M-.292 -.774L-.292 -.774"/><path class="e-w" style="opacity:0.47" d="M-.29 -.761L-.29 -.761"/><path class="e-c" style="opacity:0.41" d="M-.328 -.779L-.328 -.779"/><path class="e-w" style="opacity:0.64" d="M-.332 -.757L-.332 -.757"/><path class="e-c" style="opacity:0.89" d="M-.309 -.742L-.309 -.742"/><path class="e-w" style="opacity:0.60" d="M-.307 -.758L-.307 -.758"/><path class="e-c" style="opacity:0.59" d="M-.504 -.657L-.504 -.657"/><path class="e-w" style="opacity:0.84" d="M-.283 -.75L-.283 -.75"/><path class="e-c" style="opacity:0.41" d="M-.324 -.718L-.324 -.718"/><path class="e-c" style="opacity:0.76" d="M-.339 -.732L-.339 -.732"/><path class="e-w" style="opacity:0.42" d="M-.326 -.75L-.326 -.75"/><path class="e-c" style="opacity:0.38" d="M-.269 -.792L-.269 -.792"/><path class="e-c" style="opacity:0.89" d="M-.3 -.759L-.3 -.759"/><path class="e-w" style="opacity:0.46" d="M-.249 -.772L-.249 -.772"/><path class="e-c" style="opacity:0.51" d="M-.493 -.634L-.493 -.634"/><path class="e-c" style="opacity:0.37" d="M-.003 -.9L-.003 -.9"/><path class="e-w" style="opacity:0.40" d="M-.301 -.77L-.301 -.77"/><path class="e-w" style="opacity:0.84" d="M-.36 -.752L-.36 -.752"/><path class="e-c" style="opacity:0.44" d="M-.282 -.767L-.282 -.767"/><path class="e-w" style="opacity:0.90" d="M-.351 -.739L-.351 -.739"/><path class="e-w" style="opacity:0.45" d="M-.228 -.777L-.228 -.777"/><path class="e-w" style="opacity:0.41" d="M-.305 -.752L-.305 -.752"/><path class="e-c" style="opacity:0.37" d="M-.292 -.76L-.292 -.76"/><path class="e-c" style="opacity:0.89" d="M-.31 -.752L-.31 -.752"/><path class="e-c" style="opacity:0.75" d="M-.315 -.755L-.315 -.755"/><path class="e-w" style="opacity:0.62" d="M-.347 -.742L-.347 -.742"/><path class="e-w" style="opacity:0.71" d="M-.315 -.75L-.315 -.75"/><path class="e-w" style="opacity:0.95" d="M-.315 -.736L-.315 -.736"/><path class="e-c" style="opacity:0.91" d="M-.283 -.772L-.283 -.772"/><path class="e-w" style="opacity:0.38" d="M-.185 -.794L-.185 -.794"/><path class="e-c" style="opacity:0.63" d="M-.43 -.556L-.43 -.556"/><path class="e-w" style="opacity:0.47" d="M-.326 -.755L-.326 -.755"/><path class="e-c" style="opacity:0.91" d="M-.286 -.775L-.286 -.775"/><path class="e-c" style="opacity:0.96" d="M-.275 -.768L-.275 -.768"/><path class="e-c" style="opacity:0.37" d="M-.325 -.752L-.325 -.752"/><path class="e-c" style="opacity:0.49" d="M-.242 -.87L-.242 -.87"/></g>
+            <g class="arm"><path class="bone" d="M0 0L.126 -.38L-.171 -.524L-.31 -.755"/><path class="grip" d="M-.286 -.77L-.334 -.741M-.286 -.77L-.305 -.802M-.334 -.741L-.353 -.774"/><path class="joint" d="M.126 -.38L.126 -.38M-.171 -.524L-.171 -.524"/><path class="joint-in" d="M.126 -.38L.126 -.38M-.171 -.524L-.171 -.524"/></g>
+            <g class="target"><circle cx="-.31" cy="-.755" r=".05"/><path d="M-.395 -.755L-.365 -.755M-.255 -.755L-.225 -.755M-.31 -.84L-.31 -.81M-.31 -.7L-.31 -.67"/></g>
+          </g>
+          <g class="base"><path class="mount" d="M-.075 .02H.075"/><path class="joint" d="M0 0L0 0"/><path class="joint-in" d="M0 0L0 0"/></g>
+        </svg>
+        <!-- fig:end -->
+            <canvas class="hero-canvas"></canvas>
+            <span class="fl fl-up">elbow up</span>
+            <span class="fl fl-down">elbow down</span>
+          </div>
+          <figcaption>An illustration, not data: one target, and the two ways the arm can bend to reach it.</figcaption>
+          <button class="reel-btn arm-btn" type="button" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause animation</span></button>
+        </figure>
+          <figure class="bars">
+            <ul aria-label="Share of 10,000 test reaches solved, three-joint arm">
+              <li class="win" style="--v:100"><span class="m">Direct MLP</span><span class="bar"><i></i><b class="ci" style="--lo:100.00;--hi:100.00"><span class="sr-only">, 95% interval 100.00 to 100.00</span></b></span><span class="v">100%</span><span class="tip">95% interval 100.00–100.00 · 157&nbsp;µs per solve</span></li>
+              <li style="--v:99.72"><span class="m">Gaussian mixture (MLP)</span><span class="bar"><i></i><b class="ci" style="--lo:99.70;--hi:99.73"><span class="sr-only">, 95% interval 99.70 to 99.73</span></b></span><span class="v">99.72%</span><span class="tip">95% interval 99.70–99.73 · 337&nbsp;µs per solve</span></li>
+              <li style="--v:93.25"><span class="m">Normal (LSTM)</span><span class="bar"><i></i><b class="ci" style="--lo:93.24;--hi:93.26"><span class="sr-only">, 95% interval 93.24 to 93.26</span></b></span><span class="v">93.25%</span><span class="tip">95% interval 93.24–93.26 · 526&nbsp;µs per solve</span></li>
+              <li style="--v:92.99"><span class="m">Gaussian mixture (LSTM)</span><span class="bar"><i></i><b class="ci" style="--lo:92.91;--hi:93.10"><span class="sr-only">, 95% interval 92.91 to 93.10</span></b></span><span class="v">92.99%</span><span class="tip">95% interval 92.91–93.10 · 514&nbsp;µs per solve</span></li>
+              <li style="--v:75.59"><span class="m">Normal (reparam.)</span><span class="bar"><i></i><b class="ci" style="--lo:75.59;--hi:75.60"><span class="sr-only">, 95% interval 75.59 to 75.60</span></b></span><span class="v">75.59%</span><span class="tip">95% interval 75.59–75.60 · 372&nbsp;µs per solve</span></li>
+              <li style="--v:56.45"><span class="m">PPO (RL)</span><span class="bar"><i></i><span class="sr-only">, no interval reported</span></span><span class="v">56.45%</span><span class="tip">No interval reported · 465&nbsp;µs per solve</span></li>
+              <li style="--v:8.48"><span class="m">Beta</span><span class="bar"><i></i><b class="ci" style="--lo:8.06;--hi:8.73"><span class="sr-only">, 95% interval 8.06 to 8.73</span></b></span><span class="v">8.48%</span><span class="tip">95% interval 8.06–8.73 · 257&nbsp;µs per solve</span></li>
+            </ul>
+            <figcaption>Share of the test reaches each model solved, three-joint arm: mean of 5 training runs. The white tick at each bar’s end spans the 95% interval; every interval is under 0.7 points wide, so most look like one line. PPO: no interval reported. Both arms are in the table below.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec case-detail" aria-label="Details">
+    <div class="wrap">
+      <div class="detail">
+
+    <h2 id="the-question">The question</h2>
+    <p>Map an arm’s geometry (Denavit–Hartenberg parameters) and a goal position to joint angles. Compare direct versus probabilistic outputs, and feed-forward versus recurrent architectures.</p>
+    <h2 id="training-without-labelled-answers">Training without labelled answers</h2>
+    <figure class="diagram">
+      <svg class="dg-wide" viewBox="0 0 708 170" role="img" aria-labelledby="dg-ik">
+        <title id="dg-ik">Training loop: a problem generator (a random arm and a goal) feeds a network; its sine and cosine outputs become joint angles; forward kinematics computes where the arm’s hand ends up; the loss is the hand’s distance to the goal, backpropagated to the network.</title>
+        <g>
+          <rect class="d-box" x="4" y="30" width="124" height="58" rx="4"/><text class="d-t" x="16" y="55">Problems</text><text class="d-s" x="16" y="73">arm + goal</text>
+          <rect class="d-box hl" x="148" y="30" width="124" height="58" rx="4"/><text class="d-t" x="160" y="55">Network</text><text class="d-s" x="160" y="73">MLP or LSTM</text>
+          <rect class="d-box" x="292" y="30" width="124" height="58" rx="4"/><text class="d-t" x="304" y="55">Joint angles</text><text class="d-s" x="304" y="73">from sin, cos</text>
+          <rect class="d-box" x="436" y="30" width="124" height="58" rx="4"/><text class="d-t" x="448" y="55">Hand position</text><text class="d-s" x="448" y="73">by kinematics</text>
+          <rect class="d-box hl" x="580" y="30" width="124" height="58" rx="4"/><text class="d-t" x="592" y="55">Loss</text><text class="d-s" x="592" y="73">hand to goal</text>
+          <path class="d-a" d="M128 59H146" marker-end="url(#arrow)"/><path class="d-a" d="M272 59H290" marker-end="url(#arrow)"/><path class="d-a" d="M416 59H434" marker-end="url(#arrow)"/><path class="d-a" d="M560 59H578" marker-end="url(#arrow)"/>
+          <path class="d-a hl" d="M642 88V132H210V90" marker-end="url(#arrow-hl)"/><text class="d-l" x="300" y="150">backprop, no ground-truth angles needed</text>
+        </g>
+      </svg>
+      <svg class="dg-tall" viewBox="0 0 340 368" role="img" aria-label="Training loop, top to bottom: a problem generator (a random arm and a goal) feeds a network; its sine and cosine outputs become joint angles; forward kinematics computes where the arm’s hand ends up; the loss is the hand’s distance to the goal, backpropagated to the network."><g><rect class="d-box" x="4" y="4" width="176" height="54" rx="4"/><text class="d-t" x="16" y="28">Problems</text><text class="d-s" x="16" y="46">arm + goal</text><path class="d-a" d="M92 58V78" marker-end="url(#arrow)"/><rect class="d-box hl" x="4" y="80" width="176" height="54" rx="4"/><text class="d-t" x="16" y="104">Network</text><text class="d-s" x="16" y="122">MLP or LSTM</text><path class="d-a" d="M92 134V154" marker-end="url(#arrow)"/><rect class="d-box" x="4" y="156" width="176" height="54" rx="4"/><text class="d-t" x="16" y="180">Joint angles</text><text class="d-s" x="16" y="198">from sin, cos</text><path class="d-a" d="M92 210V230" marker-end="url(#arrow)"/><rect class="d-box" x="4" y="232" width="176" height="54" rx="4"/><text class="d-t" x="16" y="256">Hand position</text><text class="d-s" x="16" y="274">by kinematics</text><path class="d-a" d="M92 286V306" marker-end="url(#arrow)"/><rect class="d-box hl" x="4" y="308" width="176" height="54" rx="4"/><text class="d-t" x="16" y="332">Loss</text><text class="d-s" x="16" y="350">hand to goal</text><path class="d-a hl" d="M180 335H218V107H183" marker-end="url(#arrow-hl)"/><text class="d-l" x="228" y="205">backprop,</text><text class="d-l" x="228" y="220">no ground-truth</text><text class="d-l" x="228" y="235">angles needed</text></g></svg>
+    </figure>
+    <ul>
+      <li>Random DH parameters (link lengths 0.3–0.5) and reachable goals are generated synthetically, so one model learns arbitrary arms rather than a single robot.</li>
+      <li>Input: DH parameters plus goal. Output: (sin, cos) per joint, converted to angles with <code>atan2</code>.</li>
+      <li>Loss: the distance from the arm’s hand (its end effector) to the goal, computed through <b>differentiable forward kinematics</b>, so training needs no labelled angles.</li>
+      <li>Compared MLP, LSTM, hybrid MLP+LSTM and probabilistic heads (Normal, Beta, Gaussian mixture), and PPO, a reinforcement-learning method (Stable-Baselines3).</li>
+      <li>Hydra configs → Optuna hyperparameter search → Weights &amp; Biases tracking → bootstrapped summaries.</li>
+    </ul>
+    <h2 id="results-for-both-arms">Results for both arms</h2>
+    <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th scope="col">Model</th><th scope="col">2 joints</th><th scope="col">3 joints</th><th scope="col">Time per solve</th></tr></thead>
+      <tbody>
+        <tr class="best"><td>Direct MLP<small class="tm">154 / 157 µs per solve</small></td><td>100.0<small>100.00–100.00</small></td><td>100.0<small>100.00–100.00</small></td><td>154 / 157 µs</td></tr>
+        <tr><td>Gaussian mixture (MLP)<small class="tm">269 / 337 µs per solve</small></td><td>99.94<small>99.93–99.94</small></td><td>99.72<small>99.70–99.73</small></td><td>269 / 337 µs</td></tr>
+        <tr><td>Normal (LSTM)<small class="tm">474 / 526 µs per solve</small></td><td>99.96<small>99.96–99.96</small></td><td>93.25<small>93.24–93.26</small></td><td>474 / 526 µs</td></tr>
+        <tr><td>Gaussian mixture (LSTM)<small class="tm">366 / 514 µs per solve</small></td><td>67.71<small>67.54–67.83</small></td><td>92.99<small>92.91–93.10</small></td><td>366 / 514 µs</td></tr>
+        <tr><td>Normal (manual reparam.)<small class="tm">321 / 372 µs per solve</small></td><td>97.5<small>97.50–97.50</small></td><td>75.59<small>75.59–75.60</small></td><td>321 / 372 µs</td></tr>
+        <tr><td>PPO (reinforcement learning)<small class="tm">444 / 465 µs per solve</small></td><td>69.98<small>no interval</small></td><td>56.45<small>no interval</small></td><td>444 / 465 µs</td></tr>
+        <tr><td>Beta<small class="tm">207 / 257 µs per solve</small></td><td>5.19<small>5.09–5.44</small></td><td>8.48<small>8.06–8.73</small></td><td>207 / 257 µs</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Accuracy in %: the share of 10,000 test problems solved within 0.01 tolerance, mean of 5 training runs; below it the 95% bootstrap interval (10,000 resamples). Time per solve for 2 / 3 joints, single inference. Best direct MLP from Optuna: hidden layers [2048, 256, 2048], Adam, batch size 512.</p>
+    <h2 id="what-i-learned">What I learned</h2>
+    <ul>
+      <li>IK is multimodal (several joint configurations reach the same goal), which motivated the Gaussian-mixture heads. In practice the direct model handled it best.</li>
+    </ul>
+    <figure class="fig pair">
+      <img src="assets/thesis-lstm-arms.webp" width="484" height="456" loading="lazy" decoding="async" alt="Plot from the thesis: several 3-joint arm poses sampled from the LSTM’s predicted distribution, fanning out from the origin; some end on the goal at (−0.8, 1.0), others elsewhere.">
+      <img src="assets/thesis-lstm-heatmap.webp" width="565" height="456" loading="lazy" decoding="async" alt="Heatmap from the thesis: density of the end-effector positions those poses reach, with the strongest peak on the goal and two weaker peaks away from it.">
+      <figcaption>A 3-joint arm reaching for (−0.8, 1.0): poses sampled from an LSTM’s Gaussian-mixture prediction, and where they put the hand. Average miss: 11.9&nbsp;mm.</figcaption>
+    </figure>
+    <ul>
+      <li>Some probabilistic variants collapsed entirely (Beta: 5–8%), a useful negative result for choosing practical IK models.</li>
+      <li>PPO needed 45–50 million training steps and still solved only 56–70%: reinforcement learning is built for multi-step tasks, while IK is a single prediction.</li>
+    </ul>
+    <figure class="fig solo">
+      <img src="assets/thesis-ppo-value.webp" width="533" height="406" loading="lazy" decoding="async" alt="Heatmap from the thesis: the trained PPO network’s value at every goal position from −1 to 1 metre; high (red) inside a green circle marking the arm’s maximum reach, falling to blue in the corners outside it.">
+      <figcaption>PPO’s value estimate for every goal position. The green circle is the arm’s maximum reach: the critic learned where goals are reachable, even though the policy often still missed them.</figcaption>
+    </figure>
+    <ul>
+      <li>Solo project: about 4.7k lines of Python, 217 commits.</li>
+    </ul>
+    <h2 id="earlier-work">Earlier work</h2>
+    <p>A year earlier, with the same advisor and supervisor, I wrote a seminar paper on the classic step-by-step methods that let an arm reach a target without hitting obstacles around it (<a class="inl" href="papers/numerical-inverse-kinematics.pdf">PDF</a>).</p>
+    <p class="stack">Built with Python, PyTorch, Stable-Baselines3, Gymnasium, Hydra, Optuna and Weights &amp; Biases.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager wrap" aria-label="More pages"><a class="pg-prev" href="projects.html"><span>Back to</span>All projects</a><a class="pg-next" href="learnassist.html" rel="next"><span>Next</span>LearnAssist</a></nav>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 Emanuel Medina · <a href="cv/">CV as a web page</a> · <a lang="de" href="legal.html">Impressum &amp; Datenschutz</a> · <a href="legal.html#en">Privacy</a></span>
+    <span>DYNA4 and vSceneCreator footage and screenshots: <a class="src" href="https://www.vector.com/en/product/dyna4/dyna4-releases/" rel="noopener" target="_blank">Vector&nbsp;Informatik<span class="sr-only"> (opens in a new tab)</span></a>.</span>
+  </div>
+</footer>
+
+<dialog class="zoomed" aria-label="Enlarged image"><button class="icon-btn close" type="button" aria-label="Close enlarged image"><svg aria-hidden="true"><use href="#i-close"/></svg></button></dialog>
+</body>
+</html>
