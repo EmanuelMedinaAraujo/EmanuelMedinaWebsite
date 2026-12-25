@@ -15,12 +15,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
         with:
-          # LinkedIn answers bots with an error even when the page exists.
+          # LinkedIn and Devpost answer bots with an error even when the page exists.
           # Links to the live site are checked against this checkout, so new pages pass before they are deployed.
           args: >-
             --no-progress
             --root-dir ${{ github.workspace }}
             --max-retries 3
             --exclude linkedin\.com
+            --exclude devpost\.com
             --remap 'https://emanuelmedinaaraujo\.github\.io/EmanuelMedinaWebsite/(.*) file://${{ github.workspace }}/$1'
-            './*.html' cv/index.html llms.txt README.md
+            './*.html' cv/index.html llms.txt README.md sitemap.xml

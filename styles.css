@@ -80,6 +80,7 @@ html.js .hdr:not(.solid){background:transparent;border-bottom-color:transparent}
 /* until the poster arrives, a 230-byte blurred copy of it stands in (inline, so it paints with the first frame) */
 .reel{position:absolute;inset:0;z-index:-1;background:var(--panel) url(data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAACwBgCdASooABQAPt1ipk2opaOiKrgN+RAbiWgAp0eDAq4JB6/4Dfjkov6ATm2MIjbKoRNhci6b1i+/jADyAAD90WldIuOIoSdg6LWy/M5Un1WaApvOk5wBzjDAJv29p/yGUDQeyp/5NzFMyHvLR3/xeqZyvMykm2sJYPstUBoA+ER3s1tXQXGvJhCl63wq7PJtQSHwGmT4rc7+L0vd+4ShDlJVIzeUlU/GAHjM9XFwJwBbIaJ6mafF/zT9HRKV/1b/5Ac+ElU1X4Q8X5tH9xwAAAA=) 60% 50%/cover no-repeat}
 .reel-p,.reel-v{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+html:not(.js) .reel-v{display:none}
 .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,34,36,.6) 0,rgba(31,34,36,0) 160px),linear-gradient(90deg,rgba(31,34,36,.78) 0%,rgba(31,34,36,.6) 30%,rgba(31,34,36,.18) 50%,rgba(31,34,36,0) 64%),linear-gradient(0deg,var(--bg) 0%,rgba(31,34,36,.42) 20%,rgba(31,34,36,0) 44%),radial-gradient(50% 45% at 0% 100%,rgba(31,34,36,.5),rgba(31,34,36,0))}
 .hero-in{width:100%;max-width:calc(var(--wrap) + 2 * var(--pad));margin-inline:auto;padding-inline:var(--pad)}
 .hero-text{max-width:640px}
