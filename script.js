@@ -107,4 +107,25 @@
       label(); // the observer's first report starts the clip once the page has loaded
     }
   }
+
+  /* the next page, before you ask for it: once this one has loaded, fetch the pages in the menu into the browser cache
+     (about 5 KB each, styles included), so a click shows the page at once. Any other page of the site is fetched when a
+     finger or the pointer reaches its link. Not with Save-Data or on a 2G connection. */
+  {
+    const net = navigator.connection;
+    const seen = new Set([location.pathname]);
+    const warm = a => {
+      if (!a || a.origin !== location.origin || a.hasAttribute('download') || seen.has(a.pathname)) return;
+      if (!/(\/|\.html)$/.test(a.pathname)) return;
+      seen.add(a.pathname);
+      fetch(a.pathname, { priority: 'low' }).then(r => r.text()).catch(() => seen.delete(a.pathname));
+    };
+    if (!(net && (net.saveData || /2g/.test(net.effectiveType)))) {
+      const menu = () => (window.requestIdleCallback || setTimeout)(() => document.querySelectorAll('.nav a').forEach(warm));
+      if (document.readyState === 'complete') menu(); else addEventListener('load', menu, { once: true });
+      for (const ev of ['pointerover', 'touchstart', 'focusin']) {
+        document.addEventListener(ev, e => warm(e.target.closest && e.target.closest('a[href]')), { passive: true });
+      }
+    }
+  }
 }

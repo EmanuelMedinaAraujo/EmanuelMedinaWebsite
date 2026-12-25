@@ -24,6 +24,7 @@ html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:84px;-webkit
 body{font:400 17px/1.6 var(--sans);color:var(--soft);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,svg{display:block;max-width:100%}
 picture{display:contents}
+source{display:none}
 img{height:auto}
 a{color:inherit}
 b,strong{font-weight:600;color:var(--ink)}
