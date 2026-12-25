@@ -40,6 +40,12 @@
 - FitFinder: offline closet web app for the iPhone (Vite, TypeScript)
 - [Check24 ISP Comparison](https://github.com/EmanuelMedinaAraujo/check24-comparison-challenge): full-stack comparison app (React, Express), 2025
 
+## Pages
+
+- [Projects](projects.html): bachelor thesis, LearnAssist, LoveNeverDies, SchafPlay, FitFinder, each with its own page
+- [Work at Vector](vector.html): DYNA4 and vSceneCreator
+- [About](about.html): education, skills, off the clock
+
 ## Documents
 
 - [CV (PDF)](cv/Emanuel-Medina-CV.pdf)

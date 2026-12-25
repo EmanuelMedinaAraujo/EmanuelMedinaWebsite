@@ -3,23 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Impressum und Datenschutz – Emanuel Medina</title>
-<meta name="description" content="Kontakt und Hinweise zum Datenschutz auf der Website von Emanuel Medina.">
-<meta name="robots" content="noindex">
+<title>FitFinder · Emanuel Medina</title>
+<meta name="description" content="FitFinder, an offline iPhone web app for your wardrobe.">
 <meta name="author" content="Emanuel Medina Araujo">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1f2224">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../../assets/fonts/BarlowCondensed-normal-600-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/fonts/Barlow-normal-400-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://emanuelmedinaaraujo.github.io/EmanuelMedinaWebsite/fitfinder.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://emanuelmedinaaraujo.github.io/EmanuelMedinaWebsite/fitfinder.html">
+<meta property="og:title" content="FitFinder · Emanuel Medina">
+<meta property="og:description" content="FitFinder, an offline iPhone web app for your wardrobe.">
+<meta property="og:image" content="https://emanuelmedinaaraujo.github.io/EmanuelMedinaWebsite/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Emanuel Medina’s website: the greeting “Hi, I’m Emanuel.” over a DYNA4 clip of a car on a mountain road.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/BarlowCondensed-normal-600-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Barlow-normal-400-sub.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(../../assets/fonts/Barlow-normal-400-sub.woff2) format('woff2')}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(../../assets/fonts/Barlow-normal-500-sub.woff2) format('woff2')}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(../../assets/fonts/Barlow-normal-600-sub.woff2) format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(../../assets/fonts/BarlowCondensed-normal-500-sub.woff2) format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(../../assets/fonts/BarlowCondensed-normal-600-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/Barlow-normal-400-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/Barlow-normal-500-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/Barlow-normal-600-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/BarlowCondensed-normal-500-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/BarlowCondensed-normal-600-sub.woff2) format('woff2')}
 </style>
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
+<script>document.documentElement.classList.add('js')</script>
+<script src="script.js?v=10" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -48,7 +61,7 @@
     <a class="brand" href="./">Emanuel Medina</a>
     <nav class="nav" aria-label="Pages">
       <a href="./">Home</a>
-      <a href="projects.html">Projects</a>
+      <a href="projects.html" aria-current="true">Projects</a>
       <a href="vector.html">Work</a>
       <a href="about.html">About</a>
     </nav>
@@ -57,7 +70,7 @@
       <summary aria-label="Pages menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></summary>
       <nav class="menu-panel" aria-label="Pages">
         <a href="./">Home</a>
-        <a href="projects.html">Projects</a>
+        <a href="projects.html" aria-current="true">Projects</a>
         <a href="vector.html">Work</a>
         <a href="about.html">About</a>
       </nav>
@@ -66,29 +79,36 @@
 </header>
 
 <main id="main">
-<div class="legal"><article lang="de" class="notice">
-    <h1>Impressum und Datenschutz</h1>
-    <p>Anbieter und Verantwortlicher für den Datenschutz<br>
-      Emanuel Medina · <a href="mailto:medina.emanuel@proton.me">medina.emanuel@proton.me</a></p>
+  <header class="phead case">
+    <div class="wrap">
+      <p class="crumb"><a href="projects.html"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Projects</a></p>
+      <h1>FitFinder</h1>
+      <p class="ctx">TypeScript, Vite</p>
+    </div>
+  </header>
+  <section class="sec case-top" id="overview" aria-labelledby="overview-h">
+    <div class="wrap">
+      <h2 class="sr-only" id="overview-h">Overview</h2>
+      <div class="spread">
+        <figure class="card-fig phones">
+            <img src="assets/fitfinder-today-dark-360.webp" srcset="assets/fitfinder-today-dark-360.webp 360w, assets/fitfinder-today-dark.webp 540w" sizes="(min-width: 1000px) 150px, 34vw" width="540" height="1169" fetchpriority="high" decoding="async" alt="FitFinder’s Today screen: a greeting, today’s weather in Lisbon and the saved outfits you can wear.">
+            <img src="assets/fitfinder-closet-dark-360.webp" srcset="assets/fitfinder-closet-dark-360.webp 360w, assets/fitfinder-closet-dark.webp 540w" sizes="(min-width: 1000px) 150px, 34vw" width="540" height="1169" loading="lazy" decoding="async" alt="FitFinder closet: every piece of clothing as a tile in a grid.">
+          </figure>
+        <div class="spread-text">
+          <p>Your whole wardrobe on your phone: photograph each piece once, then pick today’s outfit in seconds. An offline iPhone web app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <h2>Besuch der Website</h2>
-    <p>GitHub Pages benötigt Ihre IP-Adresse, um die Website auszuliefern. GitHub, Inc. protokolliert sie zum Schutz vor Missbrauch. Mein berechtigtes Interesse ist der sichere Betrieb dieser Website (Art. 6 Abs. 1 lit. f DSGVO).</p>
-    <p>GitHub kann Daten in den USA verarbeiten und ist unter dem EU-US Data Privacy Framework zertifiziert. Dafür gilt der Angemessenheitsbeschluss der EU-Kommission. GitHub speichert Daten, solange sie für den jeweiligen Zweck oder zur Erfüllung rechtlicher Pflichten erforderlich sind. Einzelheiten finden Sie in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub<span class="sr-only"> (öffnet in einem neuen Tab, <span lang="en">opens in a new tab</span>)</span></a>.</p>
-    <p>Ich verwende keine Cookies und keine Besuchsanalyse.</p>
 
-    <h2>Kontakt per E-Mail</h2>
-    <p>Wenn Sie mir schreiben, verarbeite ich Ihre E-Mail-Adresse und Ihre Nachricht über Proton Mail (Proton AG, Schweiz, Angemessenheitsbeschluss der EU-Kommission). Mein berechtigtes Interesse ist die Beantwortung Ihrer Anfrage (Art. 6 Abs. 1 lit. f DSGVO). Ich lösche die Korrespondenz, sobald sie dafür nicht mehr erforderlich ist und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
-    <p>Ihre Angaben sind freiwillig. Ohne Absenderadresse kann ich Ihnen nicht antworten.</p>
+  <nav class="pager wrap" aria-label="More pages"><a class="pg-prev" href="schafplay.html" rel="prev"><span>Previous</span>SchafPlay</a><a class="pg-next" href="projects.html"><span>Back to</span>All projects</a></nav>
 
-    <h2>Ihre Rechte</h2>
-    <p>Sie können Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und, soweit anwendbar, Datenübertragbarkeit verlangen. Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, etwa beim Bayerischen Landesamt für Datenschutzaufsicht.</p>
-    <p><strong>Widerspruchsrecht</strong><br>Aus Gründen, die sich aus Ihrer besonderen Situation ergeben, können Sie der Verarbeitung auf Grundlage berechtigter Interessen jederzeit widersprechen. Schreiben Sie mir dazu an die oben genannte Adresse.</p>
-  </article></div>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>© 2026 Emanuel Medina · <a href="../../cv/">CV as a web page</a> · <a lang="de" href="legal.html">Impressum &amp; Datenschutz</a></span>
+    <span>© 2026 Emanuel Medina · <a href="cv/">CV as a web page</a> · <a lang="de" href="legal.html">Impressum &amp; Datenschutz</a> · <a href="legal.html#en">Privacy</a></span>
     <span>DYNA4 and vSceneCreator footage and screenshots: <a class="src" href="https://www.vector.com/en/product/dyna4/dyna4-releases/" rel="noopener" target="_blank">Vector&nbsp;Informatik<span class="sr-only"> (opens in a new tab)</span></a>.</span>
   </div>
 </footer>

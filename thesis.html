@@ -5,23 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How robot arms learn to reach · Emanuel Medina</title>
 <meta name="description" content="Emanuel Medina’s bachelor thesis: a PyTorch pipeline that learns inverse kinematics for arbitrary robot arms, with results and 95% intervals for every model.">
-<meta name="robots" content="noindex">
 <meta name="author" content="Emanuel Medina Araujo">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1f2224">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../../assets/fonts/BarlowCondensed-normal-600-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../assets/fonts/Barlow-normal-400-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://emanuelmedinaaraujo.github.io/EmanuelMedinaWebsite/thesis.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://emanuelmedinaaraujo.github.io/EmanuelMedinaWebsite/thesis.html">
+<meta property="og:title" content="How robot arms learn to reach · Emanuel Medina">
+<meta property="og:description" content="Emanuel Medina’s bachelor thesis: a PyTorch pipeline that learns inverse kinematics for arbitrary robot arms, with results and 95% intervals for every model.">
+<meta property="og:image" content="https://emanuelmedinaaraujo.github.io/EmanuelMedinaWebsite/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Emanuel Medina’s website: the greeting “Hi, I’m Emanuel.” over a DYNA4 clip of a car on a mountain road.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/BarlowCondensed-normal-600-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Barlow-normal-400-sub.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(../../assets/fonts/Barlow-normal-400-sub.woff2) format('woff2')}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(../../assets/fonts/Barlow-normal-500-sub.woff2) format('woff2')}
-@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(../../assets/fonts/Barlow-normal-600-sub.woff2) format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(../../assets/fonts/BarlowCondensed-normal-500-sub.woff2) format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(../../assets/fonts/BarlowCondensed-normal-600-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/Barlow-normal-400-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/Barlow-normal-500-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/Barlow-normal-600-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/BarlowCondensed-normal-500-sub.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/BarlowCondensed-normal-600-sub.woff2) format('woff2')}
 </style>
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 <script>document.documentElement.classList.add('js')</script>
-<script src="script.js?v=9" defer></script>
+<script src="script.js?v=10" defer></script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -85,7 +95,7 @@
           <p>To grab something, a robot arm has to work out how to bend each joint. I built a PyTorch pipeline that learns this for arbitrary arms. Its loss runs through differentiable forward kinematics, so it needs no labelled answers.</p>
           <p>With it I compared direct and probabilistic networks against reinforcement learning (PPO), on 10,000 test reaches per arm.</p>
           <div class="links">
-            <a class="lnk" href="../../papers/learning-based-inverse-kinematics.pdf">Thesis (PDF)</a>
+            <a class="lnk" href="papers/learning-based-inverse-kinematics.pdf">Thesis (PDF)</a>
             <a class="lnk" href="https://github.com/EmanuelMedinaAraujo/BachelorThesis" rel="noopener" target="_blank">Source<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </div>
@@ -180,8 +190,8 @@
       <li>IK is multimodal (several joint configurations reach the same goal), which motivated the Gaussian-mixture heads. In practice the direct model handled it best.</li>
     </ul>
     <figure class="fig pair">
-      <img src="../../assets/thesis-lstm-arms.webp" width="484" height="456" loading="lazy" decoding="async" alt="Plot from the thesis: several 3-joint arm poses sampled from the LSTM’s predicted distribution, fanning out from the origin; some end on the goal at (−0.8, 1.0), others elsewhere.">
-      <img src="../../assets/thesis-lstm-heatmap.webp" width="565" height="456" loading="lazy" decoding="async" alt="Heatmap from the thesis: density of the end-effector positions those poses reach, with the strongest peak on the goal and two weaker peaks away from it.">
+      <img src="assets/thesis-lstm-arms.webp" width="484" height="456" loading="lazy" decoding="async" alt="Plot from the thesis: several 3-joint arm poses sampled from the LSTM’s predicted distribution, fanning out from the origin; some end on the goal at (−0.8, 1.0), others elsewhere.">
+      <img src="assets/thesis-lstm-heatmap.webp" width="565" height="456" loading="lazy" decoding="async" alt="Heatmap from the thesis: density of the end-effector positions those poses reach, with the strongest peak on the goal and two weaker peaks away from it.">
       <figcaption>A 3-joint arm reaching for (−0.8, 1.0): poses sampled from an LSTM’s Gaussian-mixture prediction, and where they put the hand. Average miss: 11.9&nbsp;mm.</figcaption>
     </figure>
     <ul>
@@ -189,14 +199,14 @@
       <li>PPO needed 45–50 million training steps and still solved only 56–70%: reinforcement learning is built for multi-step tasks, while IK is a single prediction.</li>
     </ul>
     <figure class="fig solo">
-      <img src="../../assets/thesis-ppo-value.webp" width="533" height="406" loading="lazy" decoding="async" alt="Heatmap from the thesis: the trained PPO network’s value at every goal position from −1 to 1 metre; high (red) inside a green circle marking the arm’s maximum reach, falling to blue in the corners outside it.">
+      <img src="assets/thesis-ppo-value.webp" width="533" height="406" loading="lazy" decoding="async" alt="Heatmap from the thesis: the trained PPO network’s value at every goal position from −1 to 1 metre; high (red) inside a green circle marking the arm’s maximum reach, falling to blue in the corners outside it.">
       <figcaption>PPO’s value estimate for every goal position. The green circle is the arm’s maximum reach: the critic learned where goals are reachable, even though the policy often still missed them.</figcaption>
     </figure>
     <ul>
       <li>Solo project: about 4.7k lines of Python, 217 commits.</li>
     </ul>
     <h2 id="earlier-work">Earlier work</h2>
-    <p>A year earlier, with the same advisor and supervisor, I wrote a seminar paper on the classic step-by-step methods that let an arm reach a target without hitting obstacles around it (<a class="inl" href="../../papers/numerical-inverse-kinematics.pdf">PDF</a>).</p>
+    <p>A year earlier, with the same advisor and supervisor, I wrote a seminar paper on the classic step-by-step methods that let an arm reach a target without hitting obstacles around it (<a class="inl" href="papers/numerical-inverse-kinematics.pdf">PDF</a>).</p>
     <p class="stack">Built with Python, PyTorch, Stable-Baselines3, Gymnasium, Hydra, Optuna and Weights &amp; Biases.</p>
       </div>
     </div>
@@ -208,7 +218,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>© 2026 Emanuel Medina · <a href="../../cv/">CV as a web page</a> · <a lang="de" href="legal.html">Impressum &amp; Datenschutz</a></span>
+    <span>© 2026 Emanuel Medina · <a href="cv/">CV as a web page</a> · <a lang="de" href="legal.html">Impressum &amp; Datenschutz</a> · <a href="legal.html#en">Privacy</a></span>
     <span>DYNA4 and vSceneCreator footage and screenshots: <a class="src" href="https://www.vector.com/en/product/dyna4/dyna4-releases/" rel="noopener" target="_blank">Vector&nbsp;Informatik<span class="sr-only"> (opens in a new tab)</span></a>.</span>
   </div>
 </footer>
