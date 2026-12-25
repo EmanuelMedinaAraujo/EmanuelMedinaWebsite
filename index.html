@@ -29,7 +29,7 @@
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/BarlowCondensed-normal-500-sub.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/BarlowCondensed-normal-600-sub.woff2) format('woff2')}
 </style>
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -48,7 +48,7 @@
   "knowsAbout":["Machine learning","Deep learning","Reinforcement learning","PyTorch","Robotics","Software engineering"]
 }
 </script>
-<script src="script.js?v=13" defer></script>
+<script src="script.js?v=14" defer></script>
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -109,7 +109,6 @@
         <source src="assets/dyna4-reel-1600.av1.mp4?v=4" type='video/mp4; codecs="av01.0.08M.08"'>
         <source src="assets/dyna4-reel-1280.h264.mp4?v=4" type="video/mp4">
       </video>
-      <script>/* start the clip right after the first paint, so it never delays the text; not with reduced motion or data saving. script.js adds the pause button */{const v=document.currentScript.previousElementSibling,c=navigator.connection;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData))requestAnimationFrame(()=>setTimeout(()=>{if(v.paused&&!document.hidden){v.preload='auto';const p=v.play();if(p)p.catch(()=>{})}}))}</script>
     </div>
     <div class="hero-in">
       <div class="hero-text">
@@ -139,21 +138,21 @@
       <h2 id="work-title">Selected work</h2>
       <ul class="chapters">
         <li class="chap">
-          <div class="chap-fig photo"><img src="assets/thesis-arm-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="Drawing of a three-joint robot arm reaching for a target, with faint arms around it showing its two solutions, elbow up and elbow down."></div>
+          <div class="chap-fig photo"><img src="assets/thesis-arm-800.webp" width="800" height="500" decoding="async" alt="Drawing of a three-joint robot arm reaching for a target, with faint arms around it showing its two solutions, elbow up and elbow down."></div>
           <p class="ctx">Bachelor thesis, TUM · PyTorch</p>
           <h3><a href="thesis.html">How robot arms learn to reach</a></h3>
           <p>A PyTorch pipeline that learns inverse kinematics for arbitrary arms, comparing direct and probabilistic networks with reinforcement learning (PPO).</p>
           <span class="more" aria-hidden="true">Read more<svg><use href="#i-arrow"/></svg></span>
         </li>
         <li class="chap">
-          <div class="chap-fig photo"><img src="assets/learnassist-demo-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="LearnAssist on an iPad, with the tutor’s red laser pointer circling two handwritten lines."></div>
+          <div class="chap-fig photo"><img src="assets/learnassist-demo-800.webp" width="800" height="450" decoding="async" alt="LearnAssist on an iPad, with the tutor’s red laser pointer circling two handwritten lines."></div>
           <p class="ctx">HackaTUM 2026 · Winner of Reply’s track</p>
           <h3><a href="learnassist.html">LearnAssist</a></h3>
           <p>An AI tutor that sees what you point at and answers by voice with short questions, never the answer.</p>
           <span class="more" aria-hidden="true">Read more<svg><use href="#i-arrow"/></svg></span>
         </li>
         <li class="chap">
-          <div class="chap-fig photo"><img src="assets/vscenecreator-card-800.webp" width="800" height="500" loading="lazy" decoding="async" alt="A city junction in vSceneCreator’s plan view, seen from above."></div>
+          <div class="chap-fig photo"><img src="assets/vscenecreator-card-800.webp" width="800" height="500" decoding="async" alt="A city junction in vSceneCreator’s plan view, seen from above."></div>
           <p class="ctx">Nov 2024 – now · Unity, C#</p>
           <h3><a href="vscenecreator.html">vSceneCreator</a></h3>
           <p>A 3D editor for the roads that driving simulations run on, from its first alpha (0.1) to the stable 1.0 release.</p>

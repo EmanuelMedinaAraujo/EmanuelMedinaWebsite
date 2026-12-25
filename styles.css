@@ -283,7 +283,7 @@ dialog.zoomed .close{position:absolute;right:10px;top:10px;background:rgba(31,34
 /* ---------- skeletons ---------- */
 /* a lazy picture shows a soft sweep on its own footprint until it has loaded (script.js adds .in); still under reduced motion */
 @keyframes sweep{from{background-position:100% 0}to{background-position:-100% 0}}
-.js img[loading=lazy]:not(.in){background:var(--panel) linear-gradient(100deg,transparent 35%,rgba(255,255,255,.06) 50%,transparent 65%) 0 0/200% 100% no-repeat;animation:sweep 1.6s linear infinite}
+.js img[decoding=async]:not(.in){background:var(--panel) linear-gradient(100deg,transparent 35%,rgba(255,255,255,.06) 50%,transparent 65%) 0 0/200% 100% no-repeat;animation:sweep 1.6s linear infinite}
 
 /* ---------- smaller screens ---------- */
 @media (max-width:1060px){
