@@ -16,7 +16,7 @@ Static site, deployed by GitHub Pages from `main`.
 | `cv/` | Web CV; `cv/Emanuel-Medina-CV.pdf` is generated from it |
 | `papers/` | Seminar papers and B.Sc. thesis (PDF), linked from the pages |
 | `llms.txt` | Summary for LLMs and AI tools ([llmstxt.org](https://llmstxt.org)) |
-| `assets/` | Self-hosted fonts, the DYNA4 clip, images with smaller `-360`/`-800`… variants for `srcset`, favicon, social preview |
+| `assets/` | Self-hosted fonts, the DYNA4 clip (`dyna4-clip*`: AV1, then HEVC, then H.264; a smaller crop for phones; the scenery is softly blurred so the files stay small), images with smaller `-360`/`-800`… variants for `srcset`, favicon, social preview |
 
 GitHub Pages lets browsers cache files for 10 minutes, so a deploy can take that long to reach returning visitors. `script.js` and `arm.js` carry a `?v=` query; raise it in every page when they change. Pictures come as AVIF with a WebP fallback; the `-sub` fonts hold only the characters the site uses (basic Latin, German umlauts, common punctuation).
 

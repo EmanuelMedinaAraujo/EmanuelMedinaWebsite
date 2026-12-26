@@ -109,7 +109,7 @@
   }
 
   /* the next page, before you ask for it: once this one has loaded, fetch the pages in the menu into the browser cache
-     (about 5 KB each, styles included), so a click shows the page at once. Any other page of the site is fetched when a
+     (about 7 KB each, styles included), so a click shows the page at once. Any other page of the site is fetched when a
      finger or the pointer reaches its link. Not with Save-Data or on a 2G connection. */
   {
     const net = navigator.connection;
