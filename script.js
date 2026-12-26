@@ -74,6 +74,59 @@
     zoomed.addEventListener('close', () => { if (opener) opener.focus({ preventScroll: true }); opener = null; });
   }
 
+  /* Loads the clip piece by piece, just ahead of what is playing, instead of the whole file at once: same picture,
+     but whoever scrolls on or leaves early never downloads the rest. Browsers without Media Source or AV1 use the
+     <source> files in the page, and so does any browser where this fails. */
+  const stream = v => {
+    const file = 'assets/dyna4-reel-' + (matchMedia('(max-width: 760px)').matches ? 960 : 1600) + '.av1.stream.mp4';
+    const type = 'video/mp4; codecs="av01.0.08M.08"', PIECE = 192 * 1024;
+    if (!window.MediaSource || !MediaSource.isTypeSupported(type)) return;
+    const ms = new MediaSource(), url = URL.createObjectURL(ms);
+    let buf, at = 0, size = Infinity, busy = false, slow = false, failed = false;
+    const fail = () => {
+      if (failed) return;
+      failed = true;
+      const playing = !v.paused;
+      v.removeAttribute('src');
+      v.load();
+      if (playing) v.play().catch(() => {});
+    };
+    const more = async () => {
+      if (failed || busy || !buf || at >= size) return;
+      const end = buf.buffered.length ? buf.buffered.end(buf.buffered.length - 1) : 0;
+      if (end - v.currentTime > 2 || (v.paused && end > 0.5)) return;
+      busy = true;
+      try {
+        const t = performance.now();
+        // on a slow connection the round trips between pieces would make it stutter: take the rest in one go
+        const r = await fetch(file, { headers: { Range: `bytes=${at}-${slow ? '' : at + PIECE - 1}` } });
+        if (r.status !== 206) throw new Error('no ranges');
+        size = +r.headers.get('Content-Range').split('/')[1];
+        for (const rd = r.body.getReader(); ;) {
+          const { done, value } = await rd.read();
+          if (done) break;
+          await new Promise((ok, no) => {
+            buf.addEventListener('updateend', ok, { once: true });
+            buf.addEventListener('error', no, { once: true });
+            buf.appendBuffer(value);
+          });
+          at += value.byteLength;
+        }
+        slow = performance.now() - t > 500;
+        if (at >= size) ms.endOfStream(); // all of it is here now, so the loop plays from memory
+      } catch { fail(); }
+      busy = false;
+      more();
+    };
+    ms.addEventListener('sourceopen', () => {
+      URL.revokeObjectURL(url);
+      try { buf = ms.addSourceBuffer(type); more(); } catch { fail(); }
+    }, { once: true });
+    for (const ev of ['timeupdate', 'waiting', 'play']) v.addEventListener(ev, more);
+    v.addEventListener('error', () => { if (v.src) fail(); });
+    v.src = url;
+  };
+
   /* The first screen's DYNA4 clip: muted, looped, and only playing while it is on screen in a visible tab.
      It stays on its poster with reduced motion, with Save-Data, without JS, or once paused with the button. */
   {
@@ -84,13 +137,14 @@
       const saveData = navigator.connection && navigator.connection.saveData;
       // the pictures come first: the clip waits for the page's load event (poster and project pictures in),
       // or 4 s at most, so a slow image never keeps it from starting
-      let want = !still.matches && !saveData, onScreen = true, loaded = document.readyState === 'complete';
+      let want = !still.matches && !saveData, onScreen = true, begun = false, loaded = document.readyState === 'complete';
       const label = () => {
         btn.querySelector('span').textContent = want ? 'Pause video' : 'Play video';
         btn.querySelector('use').setAttribute('href', want ? '#i-pause' : '#i-play');
       };
       const sync = () => {
         const go = want && loaded && onScreen && !document.hidden;
+        if (go && !begun) { begun = true; stream(v); }
         if (go && v.paused) { v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => { want = false; label(); }); }
         else if (!go && !v.paused) v.pause();
       };
